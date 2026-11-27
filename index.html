@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia d'Estudi Completa · Instal·lacions Elèctriques (Tecnologia 4t ESO)</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --warning: #ea580c;
+            --warning-light: #fff7ed;
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --purple: #7c3aed;
+            --purple-light: #f5f3ff;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 16px 12px 56px;
+            display: flex;
+            justify-content: center;
+            line-height: 1.58;
+        }
+
+        .container {
+            max-width: 1320px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
+            padding: 24px 22px;
+            border: 1px solid var(--border);
+        }
+
+        header { margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
+        .header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+        .badge-header {
+            display: inline-block; background: #dbeafe; color: #1e40af;
+            font-size: 0.78rem; font-weight: 700; padding: 4px 10px;
+            border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+        }
+        h1 { font-size: 1.72rem; margin: 0 0 4px 0; color: var(--primary); line-height: 1.2; }
+        .subtitle { color: var(--text-muted); font-size: 0.95rem; margin: 0; }
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #f1f5f9; border: 1px solid var(--border);
+            padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+        }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px rgba(22, 163, 74, 0.5); }
+
+        /* Sticky Tabs */
+        .nav-tabs {
+            display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid var(--border);
+            padding: 8px 0 12px; margin-bottom: 22px; position: sticky; top: 0;
+            background: var(--card-bg); z-index: 30;
+        }
+        .tab-btn {
+            border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+            font-weight: 700; font-size: 0.9rem; padding: 10px 15px; border-radius: 10px;
+            cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .tab-btn:hover { background: var(--primary-light); border-color: #93c5fd; color: var(--primary-dark); }
+        .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+
+        .phase-section { display: none; }
+        .phase-section.active { display: block; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .phase-toolbar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+            gap: 10px; margin-bottom: 14px; padding: 10px 14px; background: #f8fafc;
+            border: 1px solid var(--border); border-radius: 10px; font-size: 0.88rem;
+        }
+
+        .phase-card {
+            background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+            padding: 20px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .section-title {
+            font-size: 1.2rem; font-weight: 800; margin: 0 0 12px 0; color: var(--text);
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+            text-transform: uppercase; letter-spacing: 0.04em;
+        }
+        .tag-exam { background: #fce7f3; color: #be185d; border: 1px solid #fbcfe8; }
+        .tag-blue { background: #dbeafe; color: #1d4ed8; }
+        .tag-green { background: #dcfce7; color: #15803d; }
+        .tag-orange { background: #ffedd5; color: #c2410c; }
+        .tag-purple { background: #ede9fe; color: #6d28d9; }
+        .tag-fix { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+        /* Accordions (<details>) for complete study theory */
+        details.study-acc {
+            border: 1px solid var(--border); border-radius: 10px; margin: 10px 0;
+            background: #f8fafc; overflow: hidden;
+        }
+        details.study-acc[open] { background: #ffffff; border-color: #93c5fd; }
+        details.study-acc summary {
+            padding: 12px 15px; font-weight: 700; cursor: pointer; list-style: none;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            user-select: none; color: var(--text);
+        }
+        details.study-acc summary::-webkit-details-marker { display: none; }
+        details.study-acc summary::after {
+            content: "▾"; font-size: 1rem; color: var(--primary); transition: transform 0.18s;
+        }
+        details.study-acc[open] summary::after { transform: rotate(180deg); }
+        details.study-acc summary:hover { background: var(--primary-light); color: var(--primary-dark); }
+        .acc-body { padding: 12px 16px 15px; border-top: 1px solid var(--border); font-size: 0.94rem; }
+
+        .def-box {
+            border: 1px solid var(--border); border-left: 4px solid var(--primary);
+            border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff;
+        }
+        .def-box.person { border-left-color: var(--danger); background: #fffbfb; }
+        .def-box.earth { border-left-color: var(--success); background: #f8fff9; }
+        .def-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; font-size: 0.98rem; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+        .callout {
+            padding: 13px 16px; border-radius: 10px; border-left: 4px solid var(--primary);
+            background: var(--primary-light); margin: 12px 0; font-size: 0.93rem;
+        }
+        .callout.warn { border-left-color: var(--warning); background: var(--warning-light); }
+        .callout.danger { border-left-color: var(--danger); background: var(--danger-light); }
+        .callout.success { border-left-color: var(--success); background: var(--success-light); }
+        .callout.purple { border-left-color: var(--purple); background: var(--purple-light); }
+
+        /* Buttons */
+        .btn {
+            border: 1px solid var(--border); background: #ffffff; color: var(--text);
+            padding: 8px 13px; border-radius: 9px; font-weight: 600; font-size: 0.87rem;
+            cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+        .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-danger { background: var(--danger-light); color: var(--danger); border-color: #fecaca; }
+        .btn-danger:hover { background: #fee2e2; }
+        .btn-warning { background: var(--warning-light); color: #c2410c; border-color: #fed7aa; }
+        .btn-warning:hover { background: #ffedd5; }
+        .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+        .btn-success:hover { background: #15803d; }
+        .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+        /* Joule simulator */
+        .joule-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+        .slider-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 8px 0; }
+        input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--primary); cursor: pointer; }
+        .cable-visual {
+            height: 26px; border-radius: 999px; margin: 10px 0; display: flex; align-items: center;
+            justify-content: center; color: #fff; font-weight: 700; font-size: 0.82rem; transition: all 0.25s ease;
+        }
+        .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 10px; }
+        .metric-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; text-align: center; }
+        .metric-label { font-size: 0.77rem; color: var(--text-muted); font-weight: 600; }
+        .metric-value { font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
+
+        /* Enllaç pipeline */
+        .steps-pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px; margin-bottom: 10px; }
+        .step-pill {
+            background: #f8fafc; border: 2px solid var(--border); border-radius: 10px;
+            padding: 9px 11px; cursor: pointer; text-align: left; transition: all 0.15s;
+        }
+        .step-pill:hover, .step-pill.active { border-color: var(--primary); background: var(--primary-light); }
+        .step-num {
+            display: inline-flex; width: 21px; height: 21px; border-radius: 50%;
+            background: var(--primary); color: #fff; font-size: 0.76rem; font-weight: 800;
+            align-items: center; justify-content: center; margin-right: 6px;
+        }
+
+        /* SVG Containers */
+        .svg-wrap { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 10px; overflow-x: auto; }
+        .svg-wrap svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+        .clickable-svg { cursor: pointer; }
+        .clickable-svg:hover { filter: brightness(0.95); }
+
+        /* Practice pills & Lab */
+        .practice-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+        .practice-pill {
+            border: 1px solid var(--border); background: #f8fafc; padding: 7px 12px;
+            border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+            color: var(--text); transition: all 0.15s;
+        }
+        .practice-pill:hover { border-color: var(--primary); color: var(--primary); }
+        .practice-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .lab-controls {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+            background: #f1f5f9; border: 1px solid var(--border); padding: 11px 14px;
+            border-radius: 12px; margin-bottom: 12px;
+        }
+        .lamp-badge {
+            margin-left: auto; padding: 6px 12px; border-radius: 999px; font-weight: 800;
+            font-size: 0.84rem; border: 1px solid var(--border); background: #e2e8f0; color: #475569;
+        }
+        .lamp-badge.on { background: #fef08a; color: #854d0e; border-color: #facc15; box-shadow: 0 0 12px rgba(250, 204, 21, 0.5); }
+
+        .lab-grid-4 {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px;
+        }
+        @media (max-width: 820px) { .lab-grid-4 { grid-template-columns: 1fr; } }
+
+        .lab-view {
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+            padding: 11px; display: flex; flex-direction: column;
+        }
+        .lab-view-title {
+            font-size: 0.86rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+            color: var(--primary-dark); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; font-size: 0.89rem; margin: 8px 0; }
+        th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+        th { background: #f1f5f9; font-weight: 700; }
+        tr.highlight-row { background: #dcfce7 !important; font-weight: 700; }
+
+        /* Formulas */
+        .formula-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+            border: 1px solid #bfdbfe; border-radius: 12px; padding: 13px; text-align: center;
+        }
+        .formula-big { font-size: 1.38rem; font-weight: 800; color: var(--primary-dark); font-family: "Cambria Math", Georgia, serif; margin: 5px 0; }
+
+        /* Exercises */
+        .exercise-card { border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 14px; background: #fff; }
+        .exercise-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+        .input-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+        input[type="number"], input[type="text"], select {
+            padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; font-family: inherit; background: #fff;
+        }
+        input[type="number"] { width: 115px; }
+        .feedback { margin-top: 8px; padding: 9px 12px; border-radius: 8px; font-size: 0.89rem; display: none; }
+        .feedback.show { display: block; }
+        .feedback.ok { background: var(--success-light); border: 1px solid #86efac; color: #166534; }
+        .feedback.err { background: var(--danger-light); border: 1px solid #fca5a5; color: #991b1b; }
+        .solution-box {
+            margin-top: 8px; padding: 12px 14px; background: #f8fafc;
+            border: 1px dashed #94a3b8; border-radius: 8px; font-size: 0.9rem; display: none;
+        }
+        .solution-box.show { display: block; }
+
+        .pia-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .pia-chip { padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; font-weight: 700; font-size: 0.85rem; }
+        .pia-chip.selected { background: var(--success); color: #fff; border-color: var(--success); transform: scale(1.06); }
+
+        .invoice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        .invoice-zone { border: 2px dashed #cbd5e1; border-radius: 10px; padding: 12px; cursor: pointer; background: #f8fafc; transition: all 0.15s; }
+        .invoice-zone:hover, .invoice-zone.active { border-color: var(--primary); border-style: solid; background: var(--primary-light); }
+
+        .wire-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.83rem; font-weight: 600; margin: 8px 0; align-items: center; }
+        .wire-swatch { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+
+        /* Timer & Exam */
+        .timer-bar {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+            background: #0f172a; color: #f8fafc; padding: 14px 18px; border-radius: 12px; margin-bottom: 18px;
+        }
+        .timer-clock { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .checklist-item { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; font-size: 0.91rem; cursor: pointer; }
+        .score-banner {
+            padding: 16px; border-radius: 12px; background: var(--primary-light);
+            border: 2px solid var(--primary); font-size: 1.05rem; font-weight: 700; margin-top: 16px; display: none;
+        }
+        .score-banner.show { display: block; }
+
+        code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; color: #0f172a; }
+
+        /* Print Styles */
+        .print-only { display: none; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+            .no-print, .nav-tabs, .timer-bar, .btn, .feedback, .solution-box, .score-banner { display: none !important; }
+            .phase-section { display: none !important; }
+            #phase-4 { display: block !important; }
+            .print-only { display: block; }
+            .phase-card, .exercise-card { box-shadow: none; border: 1px solid #94a3b8; break-inside: avoid; }
+            input, select { border: none; border-bottom: 1px solid #334155; border-radius: 0; }
+        }
+        @media (max-width: 640px) {
+            .container { padding: 14px 10px; }
+            h1 { font-size: 1.35rem; }
+            .tab-btn { font-size: 0.81rem; padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="no-print">
+        <div class="header-top">
+            <div>
+                <span class="badge-header">Tecnologia 4t ESO · Guia d'Estudi Completa (p. 1–22)</span>
+                <h1>⚡ Instal·lacions Elèctriques en Vivendes</h1>
+                <p class="subtitle">Tota la teoria i definicions desenvolupades, les <strong>10 pràctiques completes i corregides</strong>, el plànol d'habitatge, tots els <strong>14 problemes resolts (INS4 i INS5)</strong> i simulacre d'examen.</p>
+            </div>
+            <div class="status-pill"><span class="status-dot"></span>Temari 100% complet</div>
+        </div>
+    </header>
+
+    <nav class="nav-tabs no-print" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('phase-1', this)">📚 Fase 1 · Teoria, Quadre i Factura (p. 1–6)</button>
+        <button class="tab-btn" onclick="switchTab('phase-2', this)">🔌 Fase 2 · Les 10 Pràctiques i Plànol (p. 7–17)</button>
+        <button class="tab-btn" onclick="switchTab('phase-3', this)">🧮 Fase 3 · Fórmules i Tots els Problemes (p. 18–22)</button>
+        <button class="tab-btn" onclick="switchTab('phase-4', this)">📝 Fase 4 · Simulacre d'Examen</button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- FASE 1: TOTA LA TEORIA, DEFINICIONS, QUADRE MULTIFILAR/UNIFILAR, FACTURA -->
+    <!-- ===================================================================== -->
+    <section id="phase-1" class="phase-section active">
+        <div class="phase-toolbar">
+            <span><strong>Mode Guia d'Estudi:</strong> Clica qualsevol bloc desplegable per llegir l'explicació completa, o obri'ls tots alhora.</span>
+            <div class="btn-group" style="margin:0;">
+                <button class="btn btn-sm btn-primary" onclick="toggleAllDetails('phase-1', true)">📂 Desplegar tot</button>
+                <button class="btn btn-sm" onclick="toggleAllDetails('phase-1', false)">🗂️ Plegar tot</button>
+            </div>
+        </div>
+
+        <!-- 1.1 El corrent elèctric (p. 1) -->
+        <div class="phase-card">
+            <h2 class="section-title">1. El Corrent Elèctric: CC vs. CA <span class="tag tag-blue">p. 1</span></h2>
+            <div class="grid-2">
+                <div style="border:1px solid var(--border); border-radius:10px; padding:14px; background:#f8fafc;">
+                    <h3 style="margin:0 0 6px; color:var(--primary-dark);">🔋 CC — Corrent Continu</h3>
+                    <svg viewBox="0 0 260 90" style="width:100%; max-width:280px; height:auto;">
+                        <line x1="25" y1="75" x2="245" y2="75" stroke="#64748b" stroke-width="2"/>
+                        <line x1="25" y1="12" x2="25" y2="75" stroke="#64748b" stroke-width="2"/>
+                        <line x1="25" y1="32" x2="235" y2="32" stroke="#2563eb" stroke-width="3.5"/>
+                        <text x="6" y="18" font-size="11" font-weight="700" fill="#475569">V(V)</text>
+                        <text x="230" y="87" font-size="11" font-weight="700" fill="#475569">t (s)</text>
+                        <text x="72" y="25" font-size="11" font-weight="700" fill="#2563eb">Sempre el mateix valor</text>
+                    </svg>
+                    <p style="margin:6px 0 0; font-size:0.9rem;">Els electrons circulen sempre en el <strong>mateix sentit</strong> i amb tensió constant.<br><strong>Fonts:</strong> piles, bateries, dinamos i <strong>centrals fotovoltaiques</strong> (excepció!).<br><strong>Ús:</strong> dispositius electrònics i aparells amb piles.</p>
+                </div>
+                <div style="border:1px solid var(--border); border-radius:10px; padding:14px; background:#f8fafc;">
+                    <h3 style="margin:0 0 6px; color:var(--warning);">⚡ CA — Corrent Altern</h3>
+                    <svg viewBox="0 0 260 90" style="width:100%; max-width:280px; height:auto;">
+                        <line x1="25" y1="45" x2="245" y2="45" stroke="#64748b" stroke-width="2"/>
+                        <line x1="25" y1="10" x2="25" y2="82" stroke="#64748b" stroke-width="2"/>
+                        <path d="M 25 45 Q 50 5, 75 45 T 125 45 T 175 45 T 225 45" fill="none" stroke="#ea580c" stroke-width="3.5"/>
+                        <text x="6" y="18" font-size="11" font-weight="700" fill="#475569">V(V)</text>
+                        <text x="230" y="58" font-size="11" font-weight="700" fill="#475569">t (s)</text>
+                        <text x="122" y="20" font-size="11" font-weight="700" fill="#ea580c">Canvia de sentit</text>
+                    </svg>
+                    <p style="margin:6px 0 0; font-size:0.9rem;">El valor i el sentit de la tensió canvien periòdicament (ona sinusoidal).<br><strong>Fonts:</strong> centrals elèctriques (excepte la fotovoltaica).<br><strong>Ús:</strong> electrodomèstics i endolls de casa (<code>220 V</code> als apunts; <code>230 V</code> al REBT actual).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1.2 Transport de l'energia elèctrica i Efecte Joule (p. 1-2) -->
+        <div class="phase-card">
+            <h2 class="section-title">2. Transport de l'Energia Elèctrica i Efecte Joule <span class="tag tag-exam">Pregunta d'Examen · p. 1–2</span></h2>
+
+            <details class="study-acc" open>
+                <summary>📖 Explicació completa: Com es transporta i per què s'eleva la tensió?</summary>
+                <div class="acc-body">
+                    <p><strong>1. Com es transporta l'energia elèctrica?</strong><br>
+                    La tensió elèctrica que ix de les centrals elèctriques es produeix a <strong>20.000 volts (20 kV)</strong>. Abans de transportar l'energia a grans distàncies, s'eleva la tensió gràcies a unes màquines anomenades <strong>transformadors</strong>, que eleven la tensió elèctrica fins als <strong>220.000 volts (220–420 kV)</strong>.</p>
+                    <p><strong>2. Per què s'eleva la tensió elèctrica a l'eixida de la central?</strong><br>
+                    Perquè <strong>no hi haja pèrdues d'energia durant el trajecte</strong>, ja que quan el corrent circula per un cable, una part de l'energia es transforma en calor (<strong>efecte Joule</strong>: <code>Q = I² · R · t</code>). Com que <code>P = V · I</code>, si elevem molt la tensió (<code>V</code>), la intensitat (<code>I</code>) baixa proporcionalment i les pèrdues en calor disminueixen dràsticament.</p>
+                    <p style="margin-bottom:0;"><strong>3. Les 4 etapes completes del viatge de l'electricitat (p. 2):</strong></p>
+                    <div class="svg-wrap" style="margin-top:8px;">
+                        <svg viewBox="0 0 860 155">
+                            <rect x="10" y="20" width="175" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                            <text x="97" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">1. GENERACIÓ</text>
+                            <text x="97" y="61" text-anchor="middle" font-size="11" fill="#1e293b">Centrals elèctriques</text>
+                            <text x="97" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">20.000 V (20 kV)</text>
+                            <text x="97" y="100" text-anchor="middle" font-size="10" fill="#64748b">&lt; 0,5 km</text>
+
+                            <path d="M 185 65 H 222" stroke="#334155" stroke-width="2.5" marker-end="url(#arr)"/>
+                            <rect x="225" y="10" width="190" height="100" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+                            <text x="320" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">2. TRANSPORT (Alta tensió)</text>
+                            <text x="320" y="51" text-anchor="middle" font-size="10.5" fill="#1e293b">Subestació transf. elevació</text>
+                            <text x="320" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">220.000 V (220–420 kV)</text>
+                            <text x="320" y="96" text-anchor="middle" font-size="10" fill="#64748b">&gt; 100 km · Torres alta tensió</text>
+
+                            <path d="M 415 65 H 452" stroke="#334155" stroke-width="2.5"/>
+                            <rect x="455" y="20" width="185" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+                            <text x="547" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">3. DISTRIBUCIÓ</text>
+                            <text x="547" y="61" text-anchor="middle" font-size="10.5" fill="#1e293b">Subestació transf. distribució</text>
+                            <text x="547" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#ea580c">20.000 V (20–132 kV)</text>
+                            <text x="547" y="100" text-anchor="middle" font-size="10" fill="#64748b">&lt; 10 km</text>
+
+                            <path d="M 640 65 H 672" stroke="#334155" stroke-width="2.5"/>
+                            <rect x="675" y="20" width="175" height="90" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+                            <text x="762" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">4. CONSUM (Abonats)</text>
+                            <text x="762" y="61" text-anchor="middle" font-size="10.5" fill="#1e293b">Centre de transformació</text>
+                            <text x="762" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">380 V / 220 V</text>
+                            <text x="762" y="100" text-anchor="middle" font-size="10" fill="#64748b">&lt; 5 km (230/400 V REBT)</text>
+
+                            <text x="430" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Els transformadors eleven la tensió per transportar sense calor, i la tornen a baixar abans d'entrar a les vivendes.</text>
+                        </svg>
+                    </div>
+                </div>
+            </details>
+
+            <div class="joule-box" style="margin-top:12px;">
+                <div class="slider-row">
+                    <strong>🔬 Prova-ho en viu — Tensió de transport (V):</strong>
+                    <input type="range" id="jouleSlider" min="20" max="220" step="10" value="20" oninput="updateJoule()">
+                    <span id="jouleVLabel" style="font-weight:800; color:var(--primary); min-width:85px;">20.000 V</span>
+                </div>
+                <div class="cable-visual" id="jouleCable"></div>
+                <div class="metrics-row">
+                    <div class="metric-card"><div class="metric-label">Tensió (V)</div><div class="metric-value" id="mVolt" style="color:var(--primary);"></div></div>
+                    <div class="metric-card"><div class="metric-label">Intensitat (I = P / V)</div><div class="metric-value" id="mAmp" style="color:var(--warning);"></div></div>
+                    <div class="metric-card"><div class="metric-label">Pèrdues calor (I² · R)</div><div class="metric-value" id="mLoss" style="color:var(--danger);"></div></div>
+                    <div class="metric-card"><div class="metric-label">% energia perduda</div><div class="metric-value" id="mPct" style="color:var(--danger);"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1.3 Instal·lació d'enllaç (p. 1 i 2) -->
+        <div class="phase-card">
+            <h2 class="section-title">3. Instal·lació d'Enllaç — Definició i les 6 parts <span class="tag tag-blue">p. 1–2</span></h2>
+            <div class="callout">
+                <strong>Definició (p. 1):</strong> La <strong>instal·lació d'enllaç</strong> és la connexió entre la xarxa de distribució pública i la instal·lació interior de l'edifici/vivenda.
+            </div>
+            <div class="steps-pipeline" id="enllacSteps">
+                <button class="step-pill active" onclick="showEnllac(0, this)"><span class="step-num">1</span><strong>Escomesa</strong></button>
+                <button class="step-pill" onclick="showEnllac(1, this)"><span class="step-num">2</span><strong>CGP</strong></button>
+                <button class="step-pill" onclick="showEnllac(2, this)"><span class="step-num">3</span><strong>Línia repartidora</strong></button>
+                <button class="step-pill" onclick="showEnllac(3, this)"><span class="step-num">4</span><strong>Comptador</strong></button>
+                <button class="step-pill" onclick="showEnllac(4, this)"><span class="step-num">5</span><strong>Derivació individual</strong></button>
+                <button class="step-pill" onclick="showEnllac(5, this)"><span class="step-num">6</span><strong>Quadre privat</strong></button>
+            </div>
+            <div class="callout success" id="enllacDesc"></div>
+            <details class="study-acc">
+                <summary>📋 Llista completa de les 6 definicions per estudiar juntes (p. 2)</summary>
+                <div class="acc-body">
+                    <ol style="margin:0; padding-left:20px;">
+                        <li><strong>Escomesa (Acometida):</strong> Connecta la xarxa de distribució del carrer amb l'edifici.</li>
+                        <li><strong>Caixa General de Protecció (CGP):</strong> Protegeix la xarxa de l'edifici de sobreintensitats dels corrents de l'exterior (porta fusibles generals).</li>
+                        <li><strong>Línia repartidora (o Línia General d'Alimentació, LGA):</strong> Línia que uneix la Caixa General de Protecció amb la centralització de comptadors.</li>
+                        <li><strong>Comptador:</strong> Mesura el consum d'energia elèctrica (en <strong>kWh</strong>) de la vivenda.</li>
+                        <li><strong>Línia de derivació individual:</strong> Línies que van des de cada comptador fins al quadre d'entrada de cada vivenda.</li>
+                        <li><strong>Quadre privat de comandament i protecció:</strong> Conté els elements que protegeixen i controlen la instal·lació interior de la vivenda (<code>ICP, IGA, ID, PIAs</code>).</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- 1.4 Totes les definicions dels elements de protecció (p. 3) -->
+        <div class="phase-card">
+            <h2 class="section-title">4. Definicions Completes dels Elements de Protecció <span class="tag tag-exam">Estudiar bé · p. 3</span></h2>
+
+            <details class="study-acc" open>
+                <summary>🛡️ Les 5 definicions completes (ICP, IGA, ID, PIAs i Presa de terra)</summary>
+                <div class="acc-body">
+                    <div class="def-box">
+                        <div class="def-title">1. ICP — Interruptor de Control de Potència <span class="tag tag-fix">Corregit: sense «general»</span></div>
+                        Interromp el subministrament d'energia elèctrica a <strong>tota la vivenda</strong> quan la <strong>potència subministrada supera la potència contractada</strong> amb la companyia elèctrica. <strong>Protegeix els interessos econòmics de la companyia elèctrica.</strong> *(Avui dia sol anar integrat dins del comptador digital).*
+                    </div>
+                    <div class="def-box">
+                        <div class="def-title">2. IGA (o IG) — Interruptor General Automàtic</div>
+                        Interromp el subministrament d'energia elèctrica a <strong>tota la vivenda</strong> quan la <strong>intensitat del corrent subministrat supera el valor de la intensitat nominal de l'IGA</strong> (sobrecàrrega o curtcircuit). <strong>Protegeix la instal·lació elèctrica.</strong>
+                    </div>
+                    <div class="def-box person">
+                        <div class="def-title" style="color:var(--danger);">3. ID — Interruptor Diferencial (porta botó «Test»)</div>
+                        Interromp el subministrament d'energia elèctrica a <strong>tota la vivenda</strong> quan el <strong>corrent de fase és diferent del corrent del neutre</strong> (hi ha una fuga de corrent a terra o a través d'una persona, sensibilitat típica <code>30 mA</code>). <strong>Protegeix les persones.</strong>
+                    </div>
+                    <div class="def-box">
+                        <div class="def-title">4. PIAs — Petits Interruptors Automàtics</div>
+                        Interromp el subministrament d'energia elèctrica d'<strong>una sola línia (circuit)</strong> de la vivenda quan la intensitat del corrent subministrat supera el valor de la intensitat nominal del PIA. Permet que si hi ha un problema en un circuit (ex. la cuina), la resta de la casa continue tenint llum.
+                    </div>
+                    <div class="def-box earth">
+                        <div class="def-title" style="color:var(--success);">5. Presa de terra (Tomaterra — cable verd-groc)</div>
+                        És un cable que sempre està connectat a la <strong>carcassa metàl·lica</strong> dels electrodomèstics i a <strong>terra</strong>. Si es produeix un contacte elèctric entre la carcassa i un cable (fase), es derivarà un corrent a terra per la presa de terra que <strong>farà actuar el diferencial (ID)</strong> i tallarà el subministrament elèctric a tota la vivenda, evitant que es puga produir un <strong>contacte indirecte</strong>.
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- 1.5 Quadre elèctric multifilar interactiu (p. 4) -->
+        <div class="phase-card">
+            <h2 class="section-title">5. Quadre Elèctric Multifilar Interactiu <span class="tag tag-exam">Pregunta d'Examen · Copiar tal qual (p. 4)</span></h2>
+            <p style="margin-top:0; font-size:0.93rem;">Clica qualsevol interruptor o simula una avaria real. <em>Nota corregida:</em> als apunts de p. 4 estaven intercanviats C4 i C5; ací els tens en l'ordre oficial (<code>C1..C5</code>, com a p. 2 i p. 5).</p>
+
+            <div class="btn-group">
+                <button class="btn btn-warning" onclick="simFault('icp')">⚡ Superar potència contractada</button>
+                <button class="btn btn-danger" onclick="simFault('ig')">🔥 Sobrecàrrega general</button>
+                <button class="btn btn-danger" onclick="simFault('id')">🧺 Fuga a la carcassa (Terra + ID)</button>
+                <button class="btn btn-warning" onclick="simFault('c3')">🍳 Sobrecàrrega al forn (C3)</button>
+                <button class="btn btn-success" onclick="simReset()">🔄 Rearmar tot (ON)</button>
+            </div>
+            <div class="callout" id="panelFeedback"></div>
+
+            <div class="wire-legend">
+                <span><span class="wire-swatch" style="background:#1e293b;"></span>Fase (F) — Negre</span>
+                <span><span class="wire-swatch" style="background:#2563eb;"></span>Neutre (N) — Blau</span>
+                <span><span class="wire-swatch" style="background:#16a34a;"></span>Presa de terra (TT) — Verd</span>
+                <span><span class="wire-swatch" style="background:#dc2626;"></span>Fuga a terra</span>
+            </div>
+
+            <div class="svg-wrap">
+                <svg id="panelSvg" viewBox="0 0 920 430">
+                    <rect x="8" y="8" width="904" height="414" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="20" y="64" font-size="14" font-weight="800" fill="#1e293b">F</text>
+                    <text x="20" y="96" font-size="14" font-weight="800" fill="#2563eb">N</text>
+                    <path d="M 38 60 H 95 V 110" fill="none" stroke="#1e293b" stroke-width="3.2"/>
+                    <path d="M 95 220 V 252 H 150 V 58 H 255 V 110" fill="none" stroke="#1e293b" stroke-width="3.2"/>
+                    <path d="M 38 92 H 55 V 268 H 165 V 74 H 215 V 110" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+                    <path d="M 255 220 V 252 H 345 V 220" fill="none" stroke="#1e293b" stroke-width="3.2"/>
+                    <path d="M 215 220 V 268 H 385 V 220" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+                    <path d="M 345 110 V 56 H 845" fill="none" stroke="#1e293b" stroke-width="3.2"/>
+                    <path d="M 385 110 V 74 H 815" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+
+                    <!-- Drops into 5 PIAs -->
+                    <line x1="485" y1="74" x2="485" y2="110" stroke="#2563eb" stroke-width="2.8"/><line x1="515" y1="56" x2="515" y2="110" stroke="#1e293b" stroke-width="2.8"/>
+                    <line x1="565" y1="74" x2="565" y2="110" stroke="#2563eb" stroke-width="2.8"/><line x1="595" y1="56" x2="595" y2="110" stroke="#1e293b" stroke-width="2.8"/>
+                    <line x1="645" y1="74" x2="645" y2="110" stroke="#2563eb" stroke-width="2.8"/><line x1="675" y1="56" x2="675" y2="110" stroke="#1e293b" stroke-width="2.8"/>
+                    <line x1="725" y1="74" x2="725" y2="110" stroke="#2563eb" stroke-width="2.8"/><line x1="755" y1="56" x2="755" y2="110" stroke="#1e293b" stroke-width="2.8"/>
+                    <line x1="805" y1="74" x2="805" y2="110" stroke="#2563eb" stroke-width="2.8"/><line x1="835" y1="56" x2="835" y2="110" stroke="#1e293b" stroke-width="2.8"/>
+
+                    <!-- Ground bar -->
+                    <rect x="42" y="318" width="22" height="58" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+                    <text x="53" y="394" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">TERRA</text>
+                    <path id="w-earth-main" d="M 64 347 H 860" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 3"/>
+                    <line x1="530" y1="347" x2="530" y2="375" stroke="#16a34a" stroke-width="2.8"/>
+                    <line x1="610" y1="347" x2="610" y2="375" stroke="#16a34a" stroke-width="2.8"/>
+                    <line x1="690" y1="347" x2="690" y2="375" stroke="#16a34a" stroke-width="2.8"/>
+                    <line id="w-earth-c4" x1="770" y1="347" x2="770" y2="375" stroke="#16a34a" stroke-width="3"/>
+                    <line x1="850" y1="347" x2="850" y2="375" stroke="#16a34a" stroke-width="2.8"/>
+
+                    <!-- Outgoing pairs -->
+                    <line x1="485" y1="220" x2="485" y2="375" stroke="#2563eb" stroke-width="2.8"/><line x1="515" y1="220" x2="515" y2="375" stroke="#1e293b" stroke-width="2.8"/>
+                    <line x1="565" y1="220" x2="565" y2="375" stroke="#2563eb" stroke-width="2.8"/><line x1="595" y1="220" x2="595" y2="375" stroke="#1e293b" stroke-width="2.8"/>
+                    <line x1="645" y1="220" x2="645" y2="375" stroke="#2563eb" stroke-width="2.8"/><line x1="675" y1="220" x2="675" y2="375" stroke="#1e293b" stroke-width="2.8"/>
+                    <line x1="725" y1="220" x2="725" y2="375" stroke="#2563eb" stroke-width="2.8"/><line x1="755" y1="220" x2="755" y2="375" stroke="#1e293b" stroke-width="2.8"/>
+                    <line x1="805" y1="220" x2="805" y2="375" stroke="#2563eb" stroke-width="2.8"/><line x1="835" y1="220" x2="835" y2="375" stroke="#1e293b" stroke-width="2.8"/>
+
+                    <!-- ICP -->
+                    <g class="clickable-svg" onclick="toggleBreaker('icp')">
+                        <rect x="70" y="110" width="50" height="110" rx="6" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+                        <circle cx="95" cy="122" r="5" fill="#e2e8f0" stroke="#334155"/><circle cx="95" cy="208" r="5" fill="#e2e8f0" stroke="#334155"/>
+                        <rect id="sw-icp" x="82" y="148" width="26" height="24" rx="4" fill="#16a34a"/>
+                        <text id="st-icp" x="95" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ON</text>
+                        <text x="95" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">20 A</text>
+                        <text x="95" y="240" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">ICP</text>
+                    </g>
+                    <!-- IG -->
+                    <g class="clickable-svg" onclick="toggleBreaker('ig')">
+                        <rect x="195" y="110" width="80" height="110" rx="6" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+                        <circle cx="215" cy="122" r="5" fill="#e2e8f0" stroke="#334155"/><circle cx="255" cy="122" r="5" fill="#e2e8f0" stroke="#334155"/>
+                        <circle cx="215" cy="208" r="5" fill="#e2e8f0" stroke="#334155"/><circle cx="255" cy="208" r="5" fill="#e2e8f0" stroke="#334155"/>
+                        <rect id="sw-ig" x="210" y="148" width="50" height="24" rx="4" fill="#16a34a"/>
+                        <text id="st-ig" x="235" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ON</text>
+                        <text x="235" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">25 A</text>
+                        <text x="235" y="240" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">IG (IGA)</text>
+                    </g>
+                    <!-- ID -->
+                    <g class="clickable-svg" onclick="toggleBreaker('id')">
+                        <rect x="325" y="110" width="80" height="110" rx="6" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+                        <circle cx="345" cy="122" r="5" fill="#e2e8f0" stroke="#334155"/><circle cx="385" cy="122" r="5" fill="#e2e8f0" stroke="#334155"/>
+                        <circle cx="345" cy="208" r="5" fill="#e2e8f0" stroke="#334155"/><circle cx="385" cy="208" r="5" fill="#e2e8f0" stroke="#334155"/>
+                        <rect id="sw-id" x="336" y="148" width="32" height="24" rx="4" fill="#16a34a"/>
+                        <text id="st-id" x="352" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ON</text>
+                        <rect x="374" y="152" width="22" height="16" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+                        <text x="385" y="163" text-anchor="middle" font-size="8" font-weight="800" fill="#334155">T</text>
+                        <text x="365" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">40A / 30mA</text>
+                        <text x="365" y="240" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">ID (Dif.)</text>
+                    </g>
+
+                    <text x="660" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">PIAs (Petits Interruptors Automàtics — alimentats en paral·lel)</text>
+
+                    <g class="clickable-svg" onclick="toggleBreaker('c1')"><rect x="468" y="110" width="64" height="110" rx="5" fill="#fff" stroke="#334155" stroke-width="2"/><text x="500" y="136" text-anchor="middle" font-size="10" font-weight="800">Il·lum.</text><rect id="sw-c1" x="480" y="148" width="40" height="24" rx="4" fill="#16a34a"/><text id="st-c1" x="500" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ON</text><text x="500" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">10A · 1,5</text></g>
+                    <g class="clickable-svg" onclick="toggleBreaker('c2')"><rect x="548" y="110" width="64" height="110" rx="5" fill="#fff" stroke="#334155" stroke-width="2"/><text x="580" y="136" text-anchor="middle" font-size="10" font-weight="800">Endolls</text><rect id="sw-c2" x="560" y="148" width="40" height="24" rx="4" fill="#16a34a"/><text id="st-c2" x="580" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ON</text><text x="580" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">16A · 2,5</text></g>
+                    <g class="clickable-svg" onclick="toggleBreaker('c3')"><rect x="628" y="110" width="64" height="110" rx="5" fill="#fff" stroke="#334155" stroke-width="2"/><text x="660" y="136" text-anchor="middle" font-size="10" font-weight="800">Cuina</text><rect id="sw-c3" x="640" y="148" width="40" height="24" rx="4" fill="#16a34a"/><text id="st-c3" x="660" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ON</text><text x="660" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">25A · 6</text></g>
+                    <g class="clickable-svg" onclick="toggleBreaker('c4')"><rect x="708" y="110" width="64" height="110" rx="5" fill="#fff" stroke="#334155" stroke-width="2"/><text x="740" y="136" text-anchor="middle" font-size="10" font-weight="800">Rentad.</text><rect id="sw-c4" x="720" y="148" width="40" height="24" rx="4" fill="#16a34a"/><text id="st-c4" x="740" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ON</text><text x="740" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">20A · 4</text></g>
+                    <g class="clickable-svg" onclick="toggleBreaker('c5')"><rect x="788" y="110" width="64" height="110" rx="5" fill="#fff" stroke="#334155" stroke-width="2"/><text x="820" y="136" text-anchor="middle" font-size="10" font-weight="800">Bany</text><rect id="sw-c5" x="800" y="148" width="40" height="24" rx="4" fill="#16a34a"/><text id="st-c5" x="820" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ON</text><text x="820" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">16A · 2,5</text></g>
+
+                    <g id="badge-c1"><rect x="470" y="375" width="68" height="34" rx="8" fill="#fef08a" stroke="#eab308" stroke-width="2"/><text x="504" y="396" text-anchor="middle" font-size="12" font-weight="800" fill="#854d0e">💡 C1</text></g>
+                    <g id="badge-c2"><rect x="550" y="375" width="68" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="584" y="396" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">🔌 C2</text></g>
+                    <g id="badge-c3"><rect x="630" y="375" width="68" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="664" y="396" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">🍳 C3</text></g>
+                    <g id="badge-c4"><rect x="710" y="375" width="68" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="744" y="396" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">🧺 C4</text></g>
+                    <g id="badge-c5"><rect x="790" y="375" width="68" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="824" y="396" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">🚿 C5</text></g>
+                </svg>
+            </div>
+
+            <details class="study-acc">
+                <summary>✏️ Com dibuixar-lo pas a pas a l'examen (p. 4) sense embolicar-se</summary>
+                <div class="acc-body">
+                    <ol style="margin:0; padding-left:20px;">
+                        <li>Dibuixa les caixes d'esquerra a dreta: <code>ICP (1 pol) → IG (2 pols) → ID (2 pols amb botó Test) → 5 PIAs junts</code>.</li>
+                        <li>Entra <code>F</code> (negre) per dalt a l'ICP; ix per baix i puja a l'IG. Entra <code>N</code> (blau) passant per baix de l'ICP directe a l'IG.</li>
+                        <li>Dels borns de baix de l'IG, porta <code>F</code> i <code>N</code> als borns de baix de l'ID.</li>
+                        <li>Dels borns de dalt de l'ID, tira <strong>2 rails horitzontals</strong> (<code>F</code> i <code>N</code>) per damunt dels 5 PIAs i connecta un cable negre i un blau a la part superior de cada PIA (en paral·lel).</li>
+                        <li>De baix de cada PIA baixa el <strong>seu propi parell <code>F + N</code></strong> cap a <code>C1..C5</code> (<em>«cada 1 el seu cable al examen»</em>), i afig el <strong>cable verd de terra</strong> des de la barra de terra d'abaix a l'esquerra cap a cada circuit!</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- 1.6 Potència a contractar + Esquema Unifilar del Quadre (p. 5) -->
+        <div class="phase-card">
+            <h2 class="section-title">6. Exemple de Potència a Contractar i Esquema Unifilar del Quadre <span class="tag tag-blue">p. 5 · Corregit</span></h2>
+            <div class="grid-2">
+                <div>
+                    <h3 style="margin:0 0 8px; font-size:1rem;">Exemple complet dels apunts (p. 5)</h3>
+                    <table>
+                        <thead><tr><th>Aparell</th><th>Càlcul</th><th>Potència</th></tr></thead>
+                        <tbody>
+                            <tr><td>1 rentadora</td><td>1 × 2.000 W</td><td>2.000 W</td></tr>
+                            <tr><td>1 assecador de cabell</td><td>1 × 100 W</td><td>100 W</td></tr>
+                            <tr><td>4 bombetes de 60 W</td><td>4 × 60 W</td><td>240 W</td></tr>
+                            <tr><td>2 bombetes de 100 W</td><td>2 × 100 W</td><td>200 W</td></tr>
+                            <tr><td>1 fluorescent de 40 W</td><td>1 × 40 W</td><td>40 W</td></tr>
+                            <tr><td>1 televisor</td><td>1 × 200 W</td><td>200 W</td></tr>
+                            <tr><td>1 planxa</td><td>1 × 800 W</td><td>800 W</td></tr>
+                            <tr class="highlight-row"><td colspan="2"><strong>TOTAL CÀRREGA ELÈCTRICA</strong></td><td><strong>3.580 W</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <h3 style="margin:0 0 8px; font-size:1rem;">Taula de potències normalitzades (calculada a 230 V)</h3>
+                    <table>
+                        <thead><tr><th>Potència a contractar</th><th>Corrent ICP</th><th>Val per 3.580 W?</th></tr></thead>
+                        <tbody>
+                            <tr><td>2.300 W (230 × 10)</td><td>10 A</td><td>❌ Curt</td></tr>
+                            <tr><td>3.450 W (230 × 15)</td><td>15 A</td><td>❌ Curt</td></tr>
+                            <tr class="highlight-row"><td>4.600 W (230 × 20)</td><td>20 A</td><td>✅ Contractar aquesta!</td></tr>
+                            <tr><td>5.750 W (230 × 25)</td><td>25 A</td><td>Sobra</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="callout" style="margin-top:8px;">
+                        <strong>Què significa <code>2 × 1,5 + TT × 1,5</code>?</strong><br>
+                        Són <strong>2 conductors actius (Fase + Neutre)</strong> + <strong>1 conductor de Presa de Terra (<code>TT</code>)</strong>, tots del gruix indicat en <strong>mm²</strong>. Com més intensitat suporta el circuit, més gruixut ha de ser el cable!
+                    </div>
+                </div>
+            </div>
+
+            <details class="study-acc" open style="margin-top:12px;">
+                <summary>📐 Esquema Unifilar del Quadre Elèctric (p. 5 — amb C4 desdoblat i errates corregides)</summary>
+                <div class="acc-body">
+                    <p style="margin-top:0; font-size:0.88rem; color:var(--text-muted);">Corregit respecte als apunts de p. 5: <code>ICA → IGA</code> i <code>2x+2'5 → 2×2,5</code> en C4 termo.</p>
+                    <div class="svg-wrap">
+                        <svg viewBox="0 0 860 325">
+                            <!-- Main horizontal bus -->
+                            <line x1="25" y1="155" x2="365" y2="155" stroke="#1e293b" stroke-width="3"/>
+                            <!-- ICP -->
+                            <circle cx="55" cy="155" r="4" fill="#1e293b"/><line x1="55" y1="155" x2="78" y2="142" stroke="#1e293b" stroke-width="3"/>
+                            <text x="66" y="182" text-anchor="middle" font-size="12" font-weight="800">ICP</text>
+                            <!-- IGA -->
+                            <circle cx="115" cy="155" r="4" fill="#1e293b"/><line x1="115" y1="155" x2="142" y2="142" stroke="#1e293b" stroke-width="3"/>
+                            <text x="130" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">25A o 32A</text>
+                            <text x="130" y="182" text-anchor="middle" font-size="12" font-weight="800">IGA</text>
+                            <!-- Surge protector optional -->
+                            <line x1="215" y1="155" x2="215" y2="95" stroke="#64748b" stroke-width="2" stroke-dasharray="4 2"/>
+                            <rect x="195" y="65" width="40" height="30" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+                            <text x="215" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">PCS</text>
+                            <text x="215" y="200" text-anchor="middle" font-size="10" fill="#64748b">Protecció sobretensions</text>
+                            <text x="215" y="213" text-anchor="middle" font-size="10" fill="#64748b">(opcional)</text>
+                            <!-- ID -->
+                            <circle cx="290" cy="155" r="4" fill="#1e293b"/><line x1="290" y1="155" x2="318" y2="142" stroke="#dc2626" stroke-width="3"/>
+                            <ellipse cx="328" cy="155" rx="6" ry="12" fill="none" stroke="#dc2626" stroke-width="2"/>
+                            <text x="310" y="130" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">40A / 30mA</text>
+                            <text x="310" y="182" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">ID</text>
+
+                            <!-- Vertical distributor bar -->
+                            <line x1="365" y1="28" x2="365" y2="298" stroke="#1e293b" stroke-width="3"/>
+
+                            <!-- 7 circuits (C1, C2, C3, C4a, C4b, C4c, C5) -->
+                            <g font-size="12" font-weight="700">
+                                <!-- C1 -->
+                                <line x1="365" y1="28" x2="430" y2="28" stroke="#1e293b" stroke-width="2.4"/><line x1="430" y1="28" x2="454" y2="18" stroke="#1e293b" stroke-width="2.4"/><line x1="454" y1="28" x2="500" y2="28" stroke="#1e293b" stroke-width="2.4"/>
+                                <text x="405" y="22" text-anchor="middle" font-size="11" fill="#2563eb">10 A</text>
+                                <text x="510" y="32" fill="#0f172a">2 × 1,5 + TT × 1,5 mm² — <tspan fill="#1d4ed8">C1 Il·luminació</tspan></text>
+                                <!-- C2 -->
+                                <line x1="365" y1="73" x2="430" y2="73" stroke="#1e293b" stroke-width="2.4"/><line x1="430" y1="73" x2="454" y2="63" stroke="#1e293b" stroke-width="2.4"/><line x1="454" y1="73" x2="500" y2="73" stroke="#1e293b" stroke-width="2.4"/>
+                                <text x="405" y="67" text-anchor="middle" font-size="11" fill="#2563eb">16 A</text>
+                                <text x="510" y="77" fill="#0f172a">2 × 2,5 + TT × 2,5 mm² — <tspan fill="#1d4ed8">C2 Endolls usos varis (TC)</tspan></text>
+                                <!-- C3 -->
+                                <line x1="365" y1="118" x2="430" y2="118" stroke="#1e293b" stroke-width="2.8"/><line x1="430" y1="118" x2="454" y2="108" stroke="#1e293b" stroke-width="2.8"/><line x1="454" y1="118" x2="500" y2="118" stroke="#1e293b" stroke-width="2.8"/>
+                                <text x="405" y="112" text-anchor="middle" font-size="11" fill="#dc2626">25 A</text>
+                                <text x="510" y="122" fill="#0f172a">2 × 6 + TT × 6 mm² — <tspan fill="#dc2626">C3 Cuina i forn (cable més gros!)</tspan></text>
+                                <!-- C4a -->
+                                <line x1="365" y1="163" x2="430" y2="163" stroke="#1e293b" stroke-width="2.4"/><line x1="430" y1="163" x2="454" y2="153" stroke="#1e293b" stroke-width="2.4"/><line x1="454" y1="163" x2="500" y2="163" stroke="#1e293b" stroke-width="2.4"/>
+                                <text x="405" y="157" text-anchor="middle" font-size="11" fill="#2563eb">16 A</text>
+                                <text x="510" y="167" fill="#0f172a">2 × 2,5 + TT × 2,5 mm² — <tspan fill="#15803d">C4 Rentavaixelles</tspan></text>
+                                <!-- C4b -->
+                                <line x1="365" y1="208" x2="430" y2="208" stroke="#1e293b" stroke-width="2.4"/><line x1="430" y1="208" x2="454" y2="198" stroke="#1e293b" stroke-width="2.4"/><line x1="454" y1="208" x2="500" y2="208" stroke="#1e293b" stroke-width="2.4"/>
+                                <text x="405" y="202" text-anchor="middle" font-size="11" fill="#2563eb">16 A</text>
+                                <text x="510" y="212" fill="#0f172a">2 × 2,5 + TT × 2,5 mm² — <tspan fill="#15803d">C4 Termo elèctric</tspan></text>
+                                <!-- C4c -->
+                                <line x1="365" y1="253" x2="430" y2="253" stroke="#1e293b" stroke-width="2.4"/><line x1="430" y1="253" x2="454" y2="243" stroke="#1e293b" stroke-width="2.4"/><line x1="454" y1="253" x2="500" y2="253" stroke="#1e293b" stroke-width="2.4"/>
+                                <text x="405" y="247" text-anchor="middle" font-size="11" fill="#2563eb">16 A</text>
+                                <text x="510" y="257" fill="#0f172a">2 × 2,5 + TT × 2,5 mm² — <tspan fill="#15803d">C4 Rentadora (desdoblament de C4 20A)</tspan></text>
+                                <!-- C5 -->
+                                <line x1="365" y1="298" x2="430" y2="298" stroke="#1e293b" stroke-width="2.4"/><line x1="430" y1="298" x2="454" y2="288" stroke="#1e293b" stroke-width="2.4"/><line x1="454" y1="298" x2="500" y2="298" stroke="#1e293b" stroke-width="2.4"/>
+                                <text x="405" y="292" text-anchor="middle" font-size="11" fill="#2563eb">16 A</text>
+                                <text x="510" y="302" fill="#0f172a">2 × 2,5 + TT × 2,5 mm² — <tspan fill="#1d4ed8">C5 Endolls bany i cuina (TC)</tspan></text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- 1.7 La Factura de la Llum (p. 6) -->
+        <div class="phase-card">
+            <h2 class="section-title">7. La Factura de la Llum (El Rebut de la Llum) <span class="tag tag-blue">p. 6</span></h2>
+            <div class="invoice-grid">
+                <div class="invoice-zone active" onclick="showInvoice(0, this)"><strong>1. Dades del client i factura</strong><div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Titular · Potència 4,4 kW · CUPS</div></div>
+                <div class="invoice-zone" onclick="showInvoice(1, this)"><strong>2. Consum del període</strong><div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">4.672 − 3.720 = <strong>952 kWh</strong></div></div>
+                <div class="invoice-zone" onclick="showInvoice(2, this)"><strong>3. Facturació (€)</strong><div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Potència + Consum + Impost + Lloguer + IVA</div></div>
+                <div class="invoice-zone" onclick="showInvoice(3, this)"><strong>4. Dades de pagament i gràfica</strong><div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Compte bancari · Consums en kWh</div></div>
+            </div>
+            <div class="callout" id="invoiceInfo"></div>
+            <details class="study-acc">
+                <summary>🧾 Desglossament complet de tots els conceptes de la factura dels apunts (p. 6)</summary>
+                <div class="acc-body">
+                    <table>
+                        <thead><tr><th>Concepte</th><th>Què és?</th><th>Exemple de p. 6</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Dades d'identificació</strong></td><td>Nom del titular, DNI/NIF, adreça, tarifa (<code>2.0</code>), <strong>potència contractada</strong> (<code>4,4 kW</code>), nº comptador i <strong>CUPS</strong> (codi identificador únic del punt de subministrament).</td><td>Endesa · 2 mesos</td></tr>
+                            <tr><td><strong>Consum del període</strong></td><td><code>Lectura real actual − Lectura real anterior</code> (en <strong>kWh</strong>).</td><td><code>4.672 − 3.720 = 952 kWh</code></td></tr>
+                            <tr><td><strong>Terme de potència</strong></td><td><strong>Part fixa</strong>: es paga sempre segons els kW contractats i el temps, encara que no gastes llum.</td><td><code>4,4 kW × 2 mesos × 1,43614 = 12,64 €</code></td></tr>
+                            <tr><td><strong>Cost del consum</strong></td><td><strong>Part variable</strong>: els kWh gastats multiplicats pel preu de cada kWh.</td><td><code>952 kWh × 0,081587 = 77,67 €</code></td></tr>
+                            <tr><td><strong>Impost d'electricitat</strong></td><td>Impost especial sobre el subtotal de potència + energia.</td><td><code>4,62 €</code></td></tr>
+                            <tr><td><strong>Lloguer d'equips</strong></td><td>Lloguer mensual del <strong>comptador</strong> (si no és en propietat).</td><td><code>2 mesos × 0,54 = 1,08 €</code></td></tr>
+                            <tr><td><strong>Base imposable + IVA</strong></td><td>Suma de tot l'anterior + impost d'IVA → <strong>Total Factura</strong>.</td><td><code>96,01 € + 15,36 € (IVA) = 111,37 €</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FASE 2: TOTES LES 10 PRÀCTIQUES INTERACTIVES (4 VISTES) + PLÀNOL p.17 -->
+    <!-- ===================================================================== -->
+    <section id="phase-2" class="phase-section">
+        <div class="phase-card">
+            <h2 class="section-title">1. Totes les 10 Pràctiques d'Esquemes Elèctrics (Interactives i Corregides) <span class="tag tag-green">p. 7–16</span></h2>
+
+            <details class="study-acc">
+                <summary>📖 Què són les 4 vistes d'un esquema i la Regla d'Or dels 3 cables?</summary>
+                <div class="acc-body">
+                    <div class="grid-2">
+                        <div>
+                            <strong>Les 4 vistes del mateix circuit:</strong>
+                            <ul style="margin:6px 0; padding-left:18px;">
+                                <li><strong>1. Topogràfic:</strong> dibuix en perspectiva de l'habitació on veiem on va la porta, finestra, caixa de derivació <code>□</code>, interruptor <code>♂</code> i bombeta <code>✕</code>.</li>
+                                <li><strong>2. Funcional:</strong> explica com circula el corrent elèctric (Fase dalt, Neutre baix).</li>
+                                <li><strong>3. Circuital:</strong> mostra tots els cables reals dins de la <strong>caixa de derivació</strong> i els tubs corrugats. Quan un cable es divideix en 2 o més, posem un quadratet (<strong>regleta / clema</strong>).</li>
+                                <li><strong>4. Unifilar:</strong> una sola línia per tub amb <strong>ratlletes creuades = quants cables passen per dins del tub</strong>.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>🌟 Regla d'Or dels 3 cables (per a les 10 pràctiques!):</strong>
+                            <ol style="margin:6px 0; padding-left:18px;">
+                                <li><strong>Neutre (blau):</strong> va <strong>directe a la bombeta / timbre / endoll</strong> (mai passa per interruptors ni commutadors!).</li>
+                                <li><strong>Fase (negre):</strong> baixa sempre al borne <code>1</code> de l'interruptor / polsador / primer commutador (i als endolls directe de la línia de <code>2,5 mm²</code>).</li>
+                                <li><strong>Retorn (volta):</strong> ix de l'últim interruptor o commutador i puja fins a la bombeta/timbre.</li>
+                                <li><strong>Mai barregem línies:</strong> llums i timbre van a <code>1,5 mm²</code>; endolls van a <code>2,5 mm²</code>!</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <div class="practice-pills" id="practicePills" style="margin-top:14px;">
+                <button class="practice-pill active" onclick="selectPractice('p1', this)">P1 · 1 bombeta (1 punt)</button>
+                <button class="practice-pill" onclick="selectPractice('p2', this)">P2 · 1 bombeta (2 punts)</button>
+                <button class="practice-pill" onclick="selectPractice('p3', this)">P3 · 2 bombetes (1 punt)</button>
+                <button class="practice-pill" onclick="selectPractice('p4', this)">P4 · 1 bombeta (3 punts)</button>
+                <button class="practice-pill" onclick="selectPractice('p5', this)">P5 · 2 bombetes (2 punts)</button>
+                <button class="practice-pill" onclick="selectPractice('p6', this)">P6 · Timbre</button>
+                <button class="practice-pill" onclick="selectPractice('p7', this)">P7 · Endoll (2,5 mm²)</button>
+                <button class="practice-pill" onclick="selectPractice('p8', this)">P8 · Endoll + Bombeta</button>
+                <button class="practice-pill" onclick="selectPractice('p9', this)">P9 · 2 Endolls + Timbre + Bombeta</button>
+                <button class="practice-pill" onclick="selectPractice('p10', this)">P10 · Habitació completa ✓</button>
+            </div>
+
+            <div class="lab-controls" id="labControls"></div>
+
+            <div class="lab-grid-4">
+                <div class="lab-view">
+                    <div class="lab-view-title">1. Topogràfic <span style="font-size:0.74rem; color:var(--text-muted);">Situació a l'habitació</span></div>
+                    <div class="svg-wrap" id="svgTopo"></div>
+                </div>
+                <div class="lab-view">
+                    <div class="lab-view-title">2. Funcional <span style="font-size:0.74rem; color:var(--text-muted);">Com circula el corrent</span></div>
+                    <div class="svg-wrap" id="svgFuncional"></div>
+                </div>
+                <div class="lab-view">
+                    <div class="lab-view-title">3. Circuital <span style="font-size:0.74rem; color:var(--text-muted);">Caixa de derivació i tubs</span></div>
+                    <div class="svg-wrap" id="svgCircuital"></div>
+                </div>
+                <div class="lab-view">
+                    <div class="lab-view-title">4. Unifilar <span style="font-size:0.74rem; color:var(--text-muted);">Ratlletes = cables dins del tub</span></div>
+                    <div class="svg-wrap" id="svgUnifilar"></div>
+                </div>
+            </div>
+
+            <div class="callout" id="practiceExplain" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- Plànol d'habitatge (p. 17) -->
+        <div class="phase-card">
+            <h2 class="section-title">2. Plànol d'Habitatge — Situació de Mecanismes i Punts de Llum <span class="tag tag-purple">p. 17 · Clica cada estança</span></h2>
+            <p style="margin-top:0; font-size:0.93rem;">Aquesta és la distribució del plànol de la <strong>p. 17</strong>. Clica qualsevol estança per vore quins mecanismes s'hi col·loquen i per què:</p>
+
+            <div class="grid-2" style="align-items:start;">
+                <div class="svg-wrap">
+                    <svg viewBox="0 0 420 380">
+                        <!-- Outer walls -->
+                        <rect x="20" y="20" width="380" height="340" fill="#fff" stroke="#1e293b" stroke-width="4"/>
+
+                        <!-- DORMITORIO -->
+                        <g class="clickable-svg" onclick="showRoom('dorm')">
+                            <rect id="rm-dorm" x="22" y="22" width="165" height="218" fill="#eff6ff" stroke="#334155" stroke-width="2"/>
+                            <text x="104" y="135" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">DORMITORI</text>
+                            <!-- 2 beds -->
+                            <rect x="28" y="65" width="90" height="45" fill="#fff" stroke="#64748b" stroke-width="1.4"/>
+                            <rect x="28" y="145" width="90" height="45" fill="#fff" stroke="#64748b" stroke-width="1.4"/>
+                            <!-- 2 bulbs + commutators -->
+                            <text x="80" y="93" text-anchor="middle" font-size="15" font-weight="800" fill="#ca8a04">✕</text>
+                            <text x="80" y="173" text-anchor="middle" font-size="15" font-weight="800" fill="#ca8a04">✕</text>
+                            <line x1="80" y1="95" x2="176" y2="215" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+                            <line x1="80" y1="175" x2="176" y2="215" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+                            <rect x="172" y="210" width="10" height="10" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                            <circle cx="177" cy="198" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                            <circle cx="34" cy="128" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- SALÓN -->
+                        <g class="clickable-svg" onclick="showRoom('salon')">
+                            <rect id="rm-salon" x="187" y="22" width="211" height="218" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                            <text x="292" y="135" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">SALÓ</text>
+                            <text x="292" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#ca8a04">✕</text>
+                            <text x="292" y="190" text-anchor="middle" font-size="16" font-weight="800" fill="#ca8a04">✕</text>
+                            <circle cx="202" cy="222" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- ASEO -->
+                        <g class="clickable-svg" onclick="showRoom('aseo')">
+                            <rect id="rm-aseo" x="22" y="240" width="142" height="118" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                            <text x="93" y="295" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">BANY (ASEO)</text>
+                            <text x="93" y="268" text-anchor="middle" font-size="15" font-weight="800" fill="#ca8a04">✕</text>
+                            <circle cx="152" cy="258" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- RECIBIDOR -->
+                        <g class="clickable-svg" onclick="showRoom('recibidor')">
+                            <rect id="rm-recibidor" x="164" y="240" width="90" height="118" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                            <text x="209" y="282" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">REBEDOR</text>
+                            <text x="209" y="305" text-anchor="middle" font-size="15" font-weight="800" fill="#ca8a04">✕</text>
+                            <!-- Quadre elèctric a l'entrada -->
+                            <rect x="236" y="335" width="14" height="16" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+                            <text x="222" y="352" text-anchor="end" font-size="9" font-weight="800" fill="#1d4ed8">Quadre</text>
+                        </g>
+
+                        <!-- COCINA -->
+                        <g class="clickable-svg" onclick="showRoom('cocina')">
+                            <rect id="rm-cocina" x="254" y="240" width="144" height="118" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                            <text x="326" y="292" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">CUINA</text>
+                            <text x="292" y="315" text-anchor="middle" font-size="15" font-weight="800" fill="#ca8a04">✕</text>
+                            <rect x="260" y="250" width="10" height="10" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                            <circle cx="276" cy="255" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="276" y1="260" x2="292" y2="310" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+                        </g>
+                    </svg>
+                </div>
+                <div>
+                    <div class="callout" id="roomInfo">
+                        <strong>🛏️ Dormitori (clica altres estances):</strong><br>
+                        • <strong>2 punts de llum (<code>✕</code>)</strong> (o llum central + tauleta), controlats amb <strong>commutadors</strong>: un a l'entrada de la porta i un altre entre els llits (<code>C1</code>, <code>C2</code>, o 3 punts amb <code>CC1</code>).<br>
+                        • <strong>Endolls (<code>C2</code>, 2,5 mm²):</strong> al costat dels llits i a la zona d'escriptori.
+                    </div>
+                    <details class="study-acc" open>
+                        <summary>📏 Regles d'or per col·locar mecanismes en un plànol</summary>
+                        <div class="acc-body">
+                            <ul style="margin:0; padding-left:18px;">
+                                <li><strong>Interruptors:</strong> sempre al costat de la porta <strong>per on s'obri el pom</strong> (mai darrere de la fulla de la porta!).</li>
+                                <li><strong>Quadre elèctric general:</strong> al <strong>rebedor</strong>, just al costat de la porta d'entrada de la vivenda.</li>
+                                <li><strong>Commutadors / Creuament:</strong> en <strong>dormitoris</strong> (porta + capçal del llit) i en <strong>passadissos/salons</strong> amb dos accessos.</li>
+                                <li><strong>Bany i cuina:</strong> endolls del circuit especial <strong>C5</strong> (mai dins de la banyera/dutxa) i a la cuina circuit <strong>C3</strong> per a forn/vitro i <strong>C4</strong> per a rentadora/rentavaixelles.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FASE 3: TOTES LES FÓRMULES + TOTS ELS 14 PROBLEMES RESOLTS (INS4/INS5) -->
+    <!-- ===================================================================== -->
+    <section id="phase-3" class="phase-section">
+        <div class="phase-toolbar">
+            <span><strong>Tots els 14 problemes dels boletins INS4 (1–9) i INS5 (1–5)</strong> amb comprovació interactiva i resolució completa pas a pas.</span>
+            <div class="btn-group" style="margin:0;">
+                <button class="btn btn-sm btn-primary" onclick="toggleAllSolutions(true)">👁️ Mostrar totes les resolucions</button>
+                <button class="btn btn-sm" onclick="toggleAllSolutions(false)">🙈 Amagar resolucions</button>
+            </div>
+        </div>
+
+        <!-- 3.1 Totes les fórmules -->
+        <div class="phase-card">
+            <h2 class="section-title">1. Formulari Complet i Taules de Referència <span class="tag tag-exam">INS4 i INS5 · p. 18–22</span></h2>
+            <div class="grid-4">
+                <div class="formula-card">
+                    <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">POTÈNCIA I INTENSITAT</div>
+                    <div class="formula-big">P = V · I</div>
+                    <div style="font-size:0.83rem;"><code>I = P / V</code> · <code>V = P / I</code><br><code>P</code> (W), <code>V</code> (V), <code>I</code> (A)</div>
+                </div>
+                <div class="formula-card">
+                    <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">ENERGIA I COST</div>
+                    <div class="formula-big">E = P · t</div>
+                    <div style="font-size:0.83rem;"><code>kW · h = kWh</code> (o <code>W · s = J</code>)<br><code>Cost (€) = E · preu(€/kWh)</code></div>
+                </div>
+                <div class="formula-card">
+                    <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">CONVERSIONS I %</div>
+                    <div class="formula-big">1 CV = 735,5 W</div>
+                    <div style="font-size:0.83rem;"><code>1 kW = 1.000 W</code> · <code>1 € = 100 cts</code><br>Simultaneïtat: <code>60% → ×0,6</code></div>
+                </div>
+                <div class="formula-card">
+                    <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">LLEI D'OHM (p. 20)</div>
+                    <div class="formula-big">I = V / R</div>
+                    <div style="font-size:0.83rem;"><code>V = I · R</code> · <code>R = V / I</code><br>Calor Joule: <code>Q = I² · R · t</code></div>
+                </div>
+            </div>
+
+            <div class="callout danger" style="margin-top:12px;">
+                <strong>⚠️ ATENCIÓ — 3 errates dels apunts ja corregides ací:</strong><br>
+                1. ❌ A la xuleta roja de p. 21 posava <s>120 V</s> → <strong>ERROR!</strong> Sempre <strong><code>220 V</code> en vivendes</strong> i <strong><code>380 V</code> en fàbriques/naus de motors</strong> (als apunts del professor; en el REBT vigent són <code>230 V / 400 V</code>).<br>
+                2. ❌ Mai escrigues <s>«Cable 40 A»</s> → escriu sempre <strong>«PIA (magnetotèrmic) de 40 A»</strong>, triant el calibre normalitzat <strong>immediatament superior</strong> a la intensitat calculada.<br>
+                3. ❌ Passa sempre els cèntims a <strong>euros (€)</strong> dividint per <code>100</code> (<code>16.800 cts = 168 €</code>).
+            </div>
+
+            <details class="study-acc">
+                <summary>📊 Taula de Calibres Normalitzats de PIAs i Taula de Làmpades Baix Consum (p. 18)</summary>
+                <div class="acc-body">
+                    <div class="grid-2">
+                        <div>
+                            <strong>Calibres normalitzats de PIAs:</strong>
+                            <div class="pia-strip">
+                                <span class="pia-chip">10 A</span><span class="pia-chip">16 A</span><span class="pia-chip">20 A</span>
+                                <span class="pia-chip">25 A</span><span class="pia-chip">32 A</span><span class="pia-chip">40 A</span>
+                                <span class="pia-chip">50 A</span><span class="pia-chip">60 A</span>
+                            </div>
+                            <p style="font-size:0.86rem; color:var(--text-muted);">Regla: calcula <code>I = P / V</code> i agafa el número de la taula que siga <strong>igual o immediatament superior</strong> a <code>I</code>.</p>
+                        </div>
+                        <div>
+                            <strong>Equivalències Incandescent → Baix Consum (p. 18):</strong>
+                            <table style="font-size:0.82rem;">
+                                <thead><tr><th>Incandescent</th><th>Baix consum</th><th>Incandescent</th><th>Baix consum</th></tr></thead>
+                                <tbody>
+                                    <tr><td>40 W</td><td>7 W</td><td>100 W</td><td><strong>20 W</strong></td></tr>
+                                    <tr><td>45 W</td><td>9 W</td><td>120 W</td><td>24 W</td></tr>
+                                    <tr><td>55 W</td><td>11 W</td><td>130 W</td><td>26 W</td></tr>
+                                    <tr><td>60 W</td><td><strong>13 W</strong></td><td>160 W</td><td>32 W</td></tr>
+                                    <tr><td>75 W</td><td>15 W</td><td>200 W</td><td>40 W</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- 3.2 Calculadora Sandbox -->
+        <div class="phase-card">
+            <h2 class="section-title">2. Comprovador ràpid de PIA, Energia i Cost <span class="tag tag-blue">Eina de suport</span></h2>
+            <div class="input-row">
+                <label><strong>Potència:</strong> <input type="number" id="calcP" value="5100" step="any" oninput="runCalc()"></label>
+                <select id="calcUnit" onchange="runCalc()"><option value="W">Watts (W)</option><option value="kW">kW</option><option value="CV">CV (735,5 W)</option></select>
+                <label><strong>Tensió:</strong>
+                    <select id="calcV" onchange="runCalc()">
+                        <option value="220">220 V (Vivenda)</option>
+                        <option value="380">380 V (Fàbrica / Nau)</option>
+                        <option value="230">230 V (REBT actual)</option>
+                    </select>
+                </label>
+                <label><strong>Simultaneïtat (%):</strong> <input type="number" id="calcSim" value="100" min="1" max="100" style="width:76px;" oninput="runCalc()"></label>
+                <label><strong>Hores:</strong> <input type="number" id="calcH" value="10" step="any" style="width:76px;" oninput="runCalc()"></label>
+                <label><strong>€/kWh:</strong> <input type="number" id="calcPrice" value="0.20" step="0.01" style="width:76px;" oninput="runCalc()"></label>
+            </div>
+            <div class="callout success" id="calcOut" style="margin-bottom:8px;"></div>
+            <div class="pia-strip" id="calcPiaStrip"></div>
+        </div>
+
+        <!-- 3.3 Tots els 9 problemes de Boletín INS4 -->
+        <div class="phase-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <h2 class="section-title" style="margin:0;">3. Boletín INS4 — Tots els Exercicis Resolts (1 al 9) <span class="tag tag-orange">p. 18</span></h2>
+                <button class="btn btn-primary" onclick="generateRandomProblem()">🎲 Generar problema aleatori nou</button>
+            </div>
+            <div id="randomProblemContainer"></div>
+            <div id="ins4List"></div>
+        </div>
+
+        <!-- 3.4 Tots els 5 problemes de Boletín INS5 -->
+        <div class="phase-card">
+            <h2 class="section-title">4. Boletín INS5 — Tots els Exercicis Resolts (1 al 5) <span class="tag tag-orange">p. 19</span></h2>
+            <div id="ins5List"></div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FASE 4: SIMULACRE D'EXAMEN CRONOMETRAT + MODE IMPRIMIR A4             -->
+    <!-- ===================================================================== -->
+    <section id="phase-4" class="phase-section">
+        <div class="print-only" style="margin-bottom:14px; border-bottom:2px solid #0f172a; padding-bottom:8px;">
+            <h2 style="margin:0;">Simulacre d'Examen — Tecnologia 4t ESO (Instal·lacions Elèctriques)</h2>
+            <p style="margin:4px 0 0; font-size:0.9rem;">Nom: ______________________________ &nbsp;&nbsp; Data: _______________ &nbsp;&nbsp; Calibres PIA: 10, 16, 20, 25, 32, 40, 50, 60 A</p>
+        </div>
+
+        <div class="timer-bar no-print">
+            <div>
+                <div style="font-size:0.8rem; color:#94a3b8; font-weight:700; text-transform:uppercase;">Temporitzador del Simulacre</div>
+                <div class="timer-clock" id="examTimer">30:00</div>
+            </div>
+            <div class="btn-group" style="margin:0;">
+                <button class="btn btn-success" onclick="startTimer()">▶ Començar</button>
+                <button class="btn" onclick="pauseTimer()">⏸ Pausa</button>
+                <button class="btn" onclick="resetTimer()">↺ 30:00</button>
+                <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir examen en net</button>
+            </div>
+        </div>
+
+        <div class="phase-card">
+            <h2 class="section-title">Part 1 — Teoria, Quadre i Factura (3,5 punts)</h2>
+            <div class="exercise-card">
+                <p style="margin-top:0;"><strong>1. (1 pt)</strong> Selecciona la resposta correcta sobre transport i seguretat:</p>
+                <div style="margin-bottom:10px;">
+                    <strong>a) Per què s'eleva la tensió de 20.000 V a 220.000 V a l'eixida de la central?</strong><br>
+                    <select id="ex-q1a" style="margin-top:5px; max-width:100%;">
+                        <option value="">— Tria una resposta —</option>
+                        <option value="ok">Per reduir la intensitat i evitar pèrdues de calor per efecte Joule</option>
+                        <option value="no1">Per augmentar la intensitat i que els cables s'escalfen més</option>
+                        <option value="no2">Per transformar el corrent altern en corrent continu</option>
+                    </select>
+                </div>
+                <div>
+                    <strong>b) Si un cable toca la carcassa metàl·lica de la rentadora, quines dues proteccions salven les persones d'un contacte indirecte?</strong><br>
+                    <select id="ex-q1b" style="margin-top:5px; max-width:100%;">
+                        <option value="">— Tria una resposta —</option>
+                        <option value="no1">L'ICP i el PIA de la cuina (C3)</option>
+                        <option value="ok">La presa de terra (cable verd-groc) i l'Interruptor Diferencial (ID)</option>
+                        <option value="no2">El comptador i la Caixa General de Protecció (CGP)</option>
+                    </select>
+                </div>
+                <div class="feedback" id="fb-q1"></div>
+            </div>
+
+            <div class="exercise-card">
+                <p style="margin-top:0;"><strong>2. (2 pts)</strong> Dibuixa en un full de quadrets l'<strong>esquema multifilar complet del quadre elèctric</strong> (<code>ICP → IG → ID → 5 PIAs + Terra</code>). Després marca el que has dibuixat bé:</p>
+                <div class="no-print">
+                    <label class="checklist-item"><input type="checkbox" class="exam-check" data-pts="0.5"> Ordre correcte en sèrie: <code>ICP (1 pol) → IG (2 pols) → ID (2 pols) → 5 PIAs</code></label>
+                    <label class="checklist-item"><input type="checkbox" class="exam-check" data-pts="0.5"> Fase (negre) i Neutre (blau) entren en paral·lel per dalt de tots 5 PIAs</label>
+                    <label class="checklist-item"><input type="checkbox" class="exam-check" data-pts="0.5"> Cada PIA trau per baix el seu propi parell <code>F + N</code> cap a <code>C1..C5</code></label>
+                    <label class="checklist-item"><input type="checkbox" class="exam-check" data-pts="0.5"> Barra de terra amb cables verds cap als 5 circuits (<code>Il·lum., Endolls, Cuina, Rentadora, Bany</code>)</label>
+                </div>
+                <div class="print-only" style="height:170px; border:1px dashed #cbd5e1; border-radius:8px; margin-top:8px;"></div>
+            </div>
+
+            <div class="exercise-card">
+                <p style="margin-top:0;"><strong>3. (0,5 pts)</strong> En una factura de la llum, la lectura anterior era <code>12.450 kWh</code> i l'actual és <code>12.810 kWh</code>. Quin ha sigut el consum del període?</p>
+                <div class="input-row"><label>Consum = <input type="number" id="ex-q3" placeholder="kWh"> kWh</label></div>
+                <div class="feedback" id="fb-q3"></div>
+            </div>
+        </div>
+
+        <div class="phase-card">
+            <h2 class="section-title">Part 2 — Esquema Elèctric (3 punts)</h2>
+            <div class="exercise-card">
+                <p style="margin-top:0;"><strong>4. (3 pts)</strong> Dibuixa en paper el <strong>Funcional</strong>, el <strong>Circuital</strong> i l'<strong>Unifilar</strong> d'una habitació amb <strong>1 bombeta des de 2 punts (<code>C1</code>, <code>C2</code>, línia 1,5 mm²)</strong> + <strong>1 endoll (línia 2,5 mm²)</strong>.</p>
+                <div class="input-row">
+                    <label>Tub entrada: <input type="number" id="ex-q4-in" style="width:68px;"></label>
+                    <label>Tub C1: <input type="number" id="ex-q4-c1" style="width:68px;"></label>
+                    <label>Tub C2: <input type="number" id="ex-q4-c2" style="width:68px;"></label>
+                    <label>Tub bombeta: <input type="number" id="ex-q4-b" style="width:68px;"></label>
+                    <label>Tub endoll: <input type="number" id="ex-q4-e" style="width:68px;"></label>
+                </div>
+                <div class="no-print" style="margin-top:8px;">
+                    <label class="checklist-item"><input type="checkbox" class="exam-check" data-pts="1.0"> Funcional: línies separades <code>1,5 mm²</code> i <code>2,5 mm²</code>, <code>C1</code> i <code>C2</code> units pels bornes <code>2</code> i <code>3</code>, endoll directe sense interruptor</label>
+                    <label class="checklist-item"><input type="checkbox" class="exam-check" data-pts="1.0"> Circuital: caixa gran, Neutre <code>1,5</code> directe a bombeta, Fase <code>1,5</code> a <code>C1(1)</code>, retorn de <code>C2(1)</code> a bombeta, <code>F+N (2,5)</code> directes a l'endoll</label>
+                </div>
+                <div class="feedback" id="fb-q4"></div>
+                <div class="print-only" style="height:210px; border:1px dashed #cbd5e1; border-radius:8px; margin-top:8px;"></div>
+            </div>
+        </div>
+
+        <div class="phase-card">
+            <h2 class="section-title">Part 3 — Problemes de Potència, Energia i PIAs (3,5 punts)</h2>
+            <div class="exercise-card">
+                <p style="margin-top:0;"><strong>5. (1,75 pts)</strong> En una cuina (<code>220 V</code>) hi ha: forn (<code>2.400 W</code>), vitroceràmica (<code>3.000 W</code>), microones (<code>900 W</code>) i rentavaixelles (<code>2.200 W</code>).</p>
+                <p style="margin:4px 0;"><strong>a)</strong> Calibre del PIA amb un factor de simultaneïtat del <strong>60%</strong>.</p>
+                <div class="input-row">
+                    <label>P(60%) = <input type="number" id="ex-q5a-p" step="any"> W</label>
+                    <label>PIA = <select id="ex-q5a-pia"><option value="">—</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option></select></label>
+                </div>
+                <p style="margin:8px 0 4px;"><strong>b)</strong> Energia (kWh) i cost en <strong>€</strong> d'usar el forn (<code>2.400 W</code>) durant <code>1,5 h/dia</code> en <code>30 dies</code> a <code>20 cts/kWh</code>:</p>
+                <div class="input-row">
+                    <label>Energia = <input type="number" id="ex-q5b-e" step="any"> kWh</label>
+                    <label>Cost = <input type="number" id="ex-q5b-c" step="any"> €</label>
+                </div>
+                <div class="feedback" id="fb-q5"></div>
+            </div>
+
+            <div class="exercise-card">
+                <p style="margin-top:0;"><strong>6. (1,75 pts)</strong> En una nau industrial (<code>380 V</code>) funcionen alhora <strong>2 motors de 4 CV</strong> i <strong>1 talladora de 3,5 kW</strong> (<code>1 CV = 735,5 W</code>).</p>
+                <div class="input-row">
+                    <label>P total = <input type="number" id="ex-q6-p" step="any"> W</label>
+                    <label>Intensitat = <input type="number" id="ex-q6-i" step="any"> A</label>
+                    <label>PIA mínim = <select id="ex-q6-pia"><option value="">—</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="50">50 A</option></select></label>
+                </div>
+                <div class="feedback" id="fb-q6"></div>
+            </div>
+
+            <div class="btn-group no-print">
+                <button class="btn btn-primary" style="font-size:1rem; padding:11px 20px;" onclick="gradeExam()">✅ Corregir Simulacre</button>
+                <button class="btn" onclick="resetExam()">↺ Reiniciar respostes</button>
+            </div>
+            <div class="score-banner" id="examScoreBanner"></div>
+        </div>
+    </section>
+</div>
+
+<script>
+/* ======================== NAVIGATION & ACCORDIONS ======================== */
+function switchTab(id, btn) {
+    document.querySelectorAll('.phase-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAllDetails(sectionId, open) {
+    document.querySelectorAll(`#${sectionId} details.study-acc`).forEach(d => d.open = open);
+}
+
+function toggleAllSolutions(show) {
+    document.querySelectorAll('#phase-3 .solution-box').forEach(b => {
+        if (show) b.classList.add('show');
+        else b.classList.remove('show');
+    });
+}
+
+/* ======================== FASE 1: JOULE, ENLLAÇ, FACTURA, QUADRE ======================== */
+function updateJoule() {
+    const vKV = Number(document.getElementById('jouleSlider').value);
+    const P_MW = 22, R = 10;
+    const I = (P_MW * 1e6) / (vKV * 1e3);
+    const lossMW = (I * I * R) / 1e6;
+    const pct = Math.min(100, (lossMW / P_MW) * 100);
+    document.getElementById('jouleVLabel').textContent = (vKV * 1000).toLocaleString('ca-ES') + ' V';
+    document.getElementById('mVolt').textContent = vKV + ' kV';
+    document.getElementById('mAmp').textContent = Math.round(I).toLocaleString('ca-ES') + ' A';
+    document.getElementById('mLoss').textContent = lossMW.toFixed(2).replace('.', ',') + ' MW';
+    document.getElementById('mPct').textContent = pct.toFixed(2).replace('.', ',') + ' %';
+    const cable = document.getElementById('jouleCable');
+    if (pct > 20) {
+        cable.style.background = 'linear-gradient(90deg, #dc2626, #ea580c)';
+        cable.style.boxShadow = '0 0 14px rgba(220,38,38,0.45)';
+        cable.textContent = '🔥 Cable molt calent! Moltes pèrdues en calor (Efecte Joule)';
+    } else if (pct > 3) {
+        cable.style.background = 'linear-gradient(90deg, #ea580c, #eab308)';
+        cable.style.boxShadow = '0 0 8px rgba(234,88,12,0.35)';
+        cable.textContent = '🌡️ En pujar la tensió baixa la intensitat i es perd menys calor...';
+    } else {
+        cable.style.background = 'linear-gradient(90deg, #16a34a, #2563eb)';
+        cable.style.boxShadow = '0 0 10px rgba(37,99,235,0.35)';
+        cable.textContent = '❄️ Alta tensió (220 kV): intensitat mínima → quasi ZERO pèrdues per Efecte Joule!';
+    }
+}
+
+const enllacTexts = [
+    '<strong>1. Escomesa (Acometida):</strong> Connecta la xarxa de distribució pública del carrer amb l\'edifici.',
+    '<strong>2. Caixa General de Protecció (CGP):</strong> Protegeix la xarxa de l\'edifici de sobreintensitats dels corrents de l\'exterior.',
+    '<strong>3. Línia repartidora (LGA):</strong> Línia que uneix la Caixa General de Protecció amb els comptadors.',
+    '<strong>4. Comptador:</strong> Mesura el consum d\'energia elèctrica (kWh) de la vivenda.',
+    '<strong>5. Línia de derivació individual:</strong> Línia que va des de cada comptador fins al quadre d\'entrada de cada vivenda.',
+    '<strong>6. Quadre privat de comandament i protecció:</strong> Conté els elements que protegeixen i controlen la instal·lació interior (ICP, IGA, ID, PIAs).'
+];
+function showEnllac(idx, btn) {
+    document.querySelectorAll('#enllacSteps .step-pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('enllacDesc').innerHTML = enllacTexts[idx];
+}
+
+const invoiceTexts = [
+    '<strong>1. Dades del client i factura:</strong> Titular, DNI/NIF, tarifa (2.0), <strong>potència contractada (4,4 kW)</strong>, número de comptador i <strong>CUPS</strong> (codi únic de la instal·lació).',
+    '<strong>2. Consum del període:</strong> Sempre és <code>Lectura real actual − Lectura real anterior</code>. A la factura dels apunts: <code>4.672 − 3.720 = 952 kWh</code>.',
+    '<strong>3. Facturació (€):</strong> Terme de potència (fix) + Cost del consum (variable: kWh × preu) + Impost d\'electricitat + Lloguer del comptador + IVA = Total factura (<code>111,37 €</code>).',
+    '<strong>4. Dades de pagament i històric:</strong> Compte bancari on es carrega el rebut i gràfica de barres dels consums en kWh dels mesos anteriors.'
+];
+function showInvoice(idx, el) {
+    document.querySelectorAll('.invoice-zone').forEach(z => z.classList.remove('active'));
+    if (el) el.classList.add('active');
+    document.getElementById('invoiceInfo').innerHTML = invoiceTexts[idx];
+}
+
+const breakers = { icp: true, ig: true, id: true, c1: true, c2: true, c3: true, c4: true, c5: true };
+let earthFault = false;
+function renderPanel(msg, cls) {
+    const masterUp = breakers.icp && breakers.ig && breakers.id;
+    Object.keys(breakers).forEach(k => {
+        document.getElementById('sw-' + k).setAttribute('fill', breakers[k] ? '#16a34a' : '#dc2626');
+        document.getElementById('st-' + k).textContent = breakers[k] ? 'ON' : 'OFF';
+    });
+    const eMain = document.getElementById('w-earth-main'), eC4 = document.getElementById('w-earth-c4');
+    eMain.setAttribute('stroke', earthFault ? '#dc2626' : '#16a34a');
+    eMain.setAttribute('stroke-width', earthFault ? '4.5' : '3');
+    eC4.setAttribute('stroke', earthFault ? '#dc2626' : '#16a34a');
+    eC4.setAttribute('stroke-width', earthFault ? '4.5' : '3');
+
+    ['c1','c2','c3','c4','c5'].forEach(c => {
+        const powered = masterUp && breakers[c];
+        const g = document.getElementById('badge-' + c);
+        g.querySelector('rect').setAttribute('fill', powered ? (c==='c1' ? '#fef08a' : '#dcfce7') : '#e2e8f0');
+        g.querySelector('rect').setAttribute('stroke', powered ? (c==='c1' ? '#eab308' : '#16a34a') : '#94a3b8');
+        g.querySelector('text').setAttribute('fill', powered ? (c==='c1' ? '#854d0e' : '#166534') : '#64748b');
+    });
+    const fb = document.getElementById('panelFeedback');
+    fb.className = 'callout ' + (cls || 'success');
+    fb.innerHTML = msg || '<strong>Estat normal:</strong> Tots els interruptors estan pujats (<strong>ON</strong>). <code>ICP → IG → ID</code> van en sèrie i els <strong>5 PIAs</strong> en paral·lel.';
+}
+function toggleBreaker(k) {
+    earthFault = false; breakers[k] = !breakers[k];
+    const desc = {
+        icp: 'ICP (Control de Potència): talla TOTA la vivenda si se supera la potència contractada.',
+        ig: 'IG / IGA (Interruptor General): talla TOTA la vivenda davant d\'una sobreintensitat general.',
+        id: 'ID (Diferencial): protegeix les persones; talla TOTA la vivenda si I_fase ≠ I_neutre.',
+        c1: 'PIA C1 (Il·luminació · 10 A · 1,5 mm²): només talla els llums.',
+        c2: 'PIA C2 (Endolls usos varis · 16 A · 2,5 mm²): només talla els endolls generals.',
+        c3: 'PIA C3 (Cuina i forn · 25 A · 6 mm²): només talla la cuina/forn.',
+        c4: 'PIA C4 (Rentadora/rentavaixelles/termo · 20 A): només talla aqueix circuit.',
+        c5: 'PIA C5 (Bany i cuina · 16 A · 2,5 mm²): només talla bany i endolls de cuina.'
+    };
+    renderPanel(`<strong>${breakers[k] ? 'Rearmat' : 'Baixat'}:</strong> ${desc[k]}`, breakers[k] ? 'success' : 'warn');
+}
+function simFault(type) {
+    simReset(true);
+    if (type === 'icp') { breakers.icp = false; renderPanel('<strong>⚡ Ha saltat l\'ICP!</strong> Potència superada → es talla <strong>tota la vivenda</strong> (protegeix la companyia elèctrica).', 'warn'); }
+    if (type === 'ig')  { breakers.ig = false;  renderPanel('<strong>🔥 Ha saltat l\'IG (IGA)!</strong> Intensitat total excessiva → es talla <strong>tota la vivenda</strong> (protegeix la instal·lació).', 'danger'); }
+    if (type === 'id')  { breakers.id = false; earthFault = true; renderPanel('<strong>🧺 Fuga a la carcassa → Presa de Terra + ID!</strong> El cable verd deriva el corrent a terra i fa saltar l\'<strong>ID</strong> a l\'instant, evitant un <strong>contacte indirecte</strong>!', 'danger'); }
+    if (type === 'c3')  { breakers.c3 = false;  renderPanel('<strong>🍳 Ha saltat NOMÉS el PIA C3 (Cuina)!</strong> La resta de circuits (<code>C1, C2, C4, C5</code>) continuen funcionant!', 'warn'); }
+}
+function simReset(silent) {
+    Object.keys(breakers).forEach(k => breakers[k] = true); earthFault = false;
+    if (!silent) renderPanel();
+}
+
+/* ======================== FASE 2: TOTES LES 10 PRÀCTIQUES ======================== */
+let curPractice = 'p1';
+const labState = { sw1: false, c1: 2, c2: 2, cc1: false, p1: false, bulb1Broken: false };
+
+function selectPractice(p, btn) {
+    curPractice = p;
+    document.querySelectorAll('.practice-pill').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderLab();
+}
+function toggleLab(key) {
+    if (key === 'c1') labState.c1 = labState.c1 === 2 ? 3 : 2;
+    else if (key === 'c2') labState.c2 = labState.c2 === 2 ? 3 : 2;
+    else labState[key] = !labState[key];
+    renderLab();
+}
+
+function wireCol(isLive) { return isLive ? '#dc2626' : '#1e293b'; }
+function bulbSVG(cx, cy, on, broken, r = 13) {
+    const fill = broken ? '#cbd5e1' : (on ? '#fef08a' : '#ffffff');
+    const glow = (!broken && on) ? `<circle cx="${cx}" cy="${cy}" r="${r+7}" fill="#facc15" opacity="0.38"/>` : '';
+    const st = broken ? '#94a3b8' : (on ? '#ca8a04' : '#1e293b');
+    const d = r * 0.7;
+    return `${glow}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${st}" stroke-width="2.2"/>
+            <line x1="${cx-d}" y1="${cy-d}" x2="${cx+d}" y2="${cy+d}" stroke="${st}" stroke-width="1.9"/>
+            <line x1="${cx+d}" y1="${cy-d}" x2="${cx-d}" y2="${cy+d}" stroke="${st}" stroke-width="1.9"/>`;
+}
+function ticksSVG(x, y, count, vertical, label) {
+    let s = '';
+    for (let i = 0; i < count; i++) {
+        const off = (i - (count - 1) / 2) * 6.5;
+        s += vertical
+            ? `<line x1="${x-6}" y1="${y+off-3}" x2="${x+6}" y2="${y+off+3}" stroke="#1e293b" stroke-width="2.1"/>`
+            : `<line x1="${x+off-3}" y1="${y-6}" x2="${x+off+3}" y2="${y+6}" stroke="#1e293b" stroke-width="2.1"/>`;
+    }
+    if (label) s += `<text x="${vertical ? x+11 : x}" y="${vertical ? y+4 : y-11}" text-anchor="${vertical ? 'start' : 'middle'}" font-size="10.5" font-weight="800" fill="#2563eb">${label}</text>`;
+    return s;
+}
+function roomBaseSVG(inner) {
+    return `<svg viewBox="0 0 280 220">
+        <!-- Perspective room -->
+        <rect x="65" y="48" width="150" height="122" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <line x1="20" y1="15" x2="65" y2="48" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="260" y1="15" x2="215" y2="48" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="20" y1="205" x2="65" y2="170" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="260" y1="205" x2="215" y2="170" stroke="#64748b" stroke-width="1.6"/>
+        <!-- Door on back wall -->
+        <rect x="128" y="132" width="24" height="38" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+        <!-- Junction box -->
+        <rect x="86" y="64" width="16" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="25" y1="71" x2="86" y2="71" stroke="#1e293b" stroke-width="1.8"/>
+        ${inner}
+        <text x="140" y="212" text-anchor="middle" font-size="9.5" fill="#64748b">□ caixa derivació · ✕ bombeta · ♂ int. · ◉ pols. · ⋔ endoll</text>
+    </svg>`;
+}
+
+function renderLab() {
+    const ctrl = document.getElementById('labControls');
+    const tBox = document.getElementById('svgTopo');
+    const fBox = document.getElementById('svgFuncional');
+    const cBox = document.getElementById('svgCircuital');
+    const uBox = document.getElementById('svgUnifilar');
+    const exp = document.getElementById('practiceExplain');
+
+    // Commutator / crossing helpers
+    const p2_w2 = labState.c1 === 2, p2_w3 = labState.c1 === 3, p2_on = labState.c1 === labState.c2;
+    const p4_a = labState.c1 === 2, p4_b = labState.c1 === 3;
+    const p4_a2 = labState.cc1 ? p4_b : p4_a, p4_b2 = labState.cc1 ? p4_a : p4_b;
+    const p4_on = (labState.c2 === 2 && p4_a2) || (labState.c2 === 3 && p4_b2);
+
+    if (curPractice === 'p1') {
+        const on = labState.sw1;
+        ctrl.innerHTML = `<button class="btn ${on?'btn-success':'btn-primary'}" onclick="toggleLab('sw1')">🔘 Interruptor: ${on?'ON':'OFF'}</button>
+            <span class="lamp-badge ${on?'on':''}">${on?'💡 BOMBETA ENCESA':'⚫ APAGADA'}</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="64" x2="140" y2="30" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="140" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="${on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="94" y1="78" x2="94" y2="122" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="94" cy="128" r="6" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><line x1="98" y1="124" x2="106" y2="115" stroke="#1e293b" stroke-width="1.8"/>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="20" y1="28" x2="260" y2="28" stroke="#dc2626" stroke-width="3"/><text x="20" y="18" font-size="11" font-weight="800">Fase 220V (negre)</text>
+            <line x1="20" y1="194" x2="260" y2="194" stroke="#2563eb" stroke-width="3"/><text x="20" y="212" font-size="11" font-weight="800" fill="#2563eb">Neutre (blau)</text>
+            <line x1="140" y1="28" x2="140" y2="64" stroke="#dc2626" stroke-width="3"/>
+            <circle cx="140" cy="64" r="3.2" fill="#1e293b"/><text x="124" y="68" font-size="10" font-weight="800">1</text>
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><rect x="115" y="56" width="56" height="48" fill="transparent"/>
+                <line x1="140" y1="64" x2="${on?140:162}" y2="96" stroke="${wireCol(on)}" stroke-width="3.4"/></g>
+            <circle cx="140" cy="98" r="3.2" fill="#1e293b"/><text x="124" y="102" font-size="10" font-weight="800">2</text>
+            <line x1="140" y1="98" x2="140" y2="128" stroke="${wireCol(on)}" stroke-width="3"/>
+            ${bulbSVG(140, 142, on, false)}
+            <line x1="140" y1="155" x2="140" y2="194" stroke="#2563eb" stroke-width="3"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="95" y="68" width="90" height="70" rx="4" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+            <path d="M 22 96 H 133 V 34" fill="none" stroke="#2563eb" stroke-width="3"/><text x="10" y="99" font-size="10" font-weight="800" fill="#2563eb">N</text>
+            <path d="M 22 110 H 133 V 182" fill="none" stroke="#dc2626" stroke-width="3"/><text x="10" y="114" font-size="10" font-weight="800">F</text>
+            <path d="M 147 182 V 34" fill="none" stroke="${wireCol(on)}" stroke-width="3"/>
+            ${bulbSVG(140, 20, on, false)}
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><rect x="118" y="182" width="44" height="32" rx="4" fill="${on?'#dcfce7':'#f8fafc'}" stroke="#334155" stroke-width="2"/>
+            <text x="131" y="194" font-size="9" font-weight="800">1</text><text x="146" y="194" font-size="9" font-weight="800">2</text>
+            <text x="140" y="209" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af">${on?'ON':'OFF'}</text></g></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="120" y="88" width="40" height="36" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="35" y1="106" x2="120" y2="106" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(78, 106, 2, false, '2 (F+N)')}
+            <line x1="140" y1="88" x2="140" y2="36" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(140, 62, 2, true, '2 (N+Ret)')}
+            <text x="140" y="26" text-anchor="middle" font-size="17" font-weight="800" fill="${on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="140" y1="124" x2="140" y2="180" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(140, 152, 2, true, '2 (F+Ret)')}
+            <circle cx="140" cy="190" r="8" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="146" y1="184" x2="155" y2="175" stroke="#1e293b" stroke-width="2"/></svg>`;
+        exp.innerHTML = '<strong>Pràctica 1 (p. 7) — 1 bombeta des d\'1 punt:</strong> El Neutre (blau) va directe a la bombeta; la Fase baixa a l\'interruptor (<code>1</code>) i el retorn (<code>2</code>) puja directe a la bombeta. Tots els tubs porten <strong>2 cables → 2 ratlletes</strong>.';
+
+    } else if (curPractice === 'p2') {
+        ctrl.innerHTML = `<button class="btn btn-primary" onclick="toggleLab('c1')">🔀 C1 (via ${labState.c1})</button>
+            <button class="btn btn-primary" onclick="toggleLab('c2')">🔀 C2 (via ${labState.c2})</button>
+            <span class="lamp-badge ${p2_on?'on':''}">${p2_on?'💡 ENCESA':'⚫ APAGADA'}</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="64" x2="140" y2="30" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="140" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="${p2_on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="94" y1="78" x2="94" y2="122" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="94" cy="128" r="6" fill="#fff" stroke="#2563eb" stroke-width="1.8"/><text x="78" y="132" font-size="10" font-weight="800">C1</text>
+            <path d="M 102 71 H 188 V 122" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="188" cy="128" r="6" fill="#fff" stroke="#2563eb" stroke-width="1.8"/><text x="198" y="132" font-size="10" font-weight="800">C2</text>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="20" y1="22" x2="260" y2="22" stroke="#dc2626" stroke-width="2.8"/><text x="20" y="14" font-size="10.5" font-weight="800">Fase</text>
+            <line x1="20" y1="198" x2="260" y2="198" stroke="#2563eb" stroke-width="2.8"/><text x="20" y="214" font-size="10.5" font-weight="800" fill="#2563eb">Neutre</text>
+            <line x1="140" y1="22" x2="140" y2="44" stroke="#dc2626" stroke-width="2.8"/><text x="150" y="46" font-size="10" font-weight="800">C1(1)</text>
+            <g class="clickable-svg" onclick="toggleLab('c1')"><line x1="140" y1="44" x2="${labState.c1===2?110:170}" y2="74" stroke="#dc2626" stroke-width="3.2"/></g>
+            <circle cx="110" cy="74" r="3" fill="#1e293b"/><text x="97" y="78" font-size="10" font-weight="800">2</text>
+            <circle cx="170" cy="74" r="3" fill="#1e293b"/><text x="177" y="78" font-size="10" font-weight="800">3</text>
+            <line x1="110" y1="74" x2="110" y2="110" stroke="${wireCol(p2_w2)}" stroke-width="2.8"/>
+            <line x1="170" y1="74" x2="170" y2="110" stroke="${wireCol(p2_w3)}" stroke-width="2.8"/>
+            <circle cx="110" cy="110" r="3" fill="#1e293b"/><text x="97" y="114" font-size="10" font-weight="800">2</text>
+            <circle cx="170" cy="110" r="3" fill="#1e293b"/><text x="177" y="114" font-size="10" font-weight="800">3</text>
+            <g class="clickable-svg" onclick="toggleLab('c2')"><line x1="140" y1="138" x2="${labState.c2===2?110:170}" y2="110" stroke="${wireCol(p2_on)}" stroke-width="3.2"/></g>
+            <text x="150" y="141" font-size="10" font-weight="800">C2(1)</text>
+            <line x1="140" y1="138" x2="140" y2="155" stroke="${wireCol(p2_on)}" stroke-width="2.8"/>
+            ${bulbSVG(140, 168, p2_on, false)}
+            <line x1="140" y1="181" x2="140" y2="198" stroke="#2563eb" stroke-width="2.8"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="82" y="64" width="110" height="70" rx="4" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+            <path d="M 18 92 H 126 V 32" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="6" y="95" font-size="10" font-weight="800" fill="#2563eb">N</text>
+            <path d="M 18 106 H 100 V 182" fill="none" stroke="#dc2626" stroke-width="2.6"/><text x="6" y="110" font-size="10" font-weight="800">F</text>
+            <path d="M 114 182 V 122 H 214 V 182" fill="none" stroke="${wireCol(p2_w2)}" stroke-width="2.4"/>
+            <path d="M 128 182 V 110 H 228 V 182" fill="none" stroke="${wireCol(p2_w3)}" stroke-width="2.4"/>
+            <path d="M 240 182 V 96 H 142 V 32" fill="none" stroke="${wireCol(p2_on)}" stroke-width="2.6"/>
+            ${bulbSVG(134, 19, p2_on, false)}
+            <g class="clickable-svg" onclick="toggleLab('c1')"><rect x="90" y="182" width="48" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="114" y="194" text-anchor="middle" font-size="8.5" font-weight="800">1·2·3</text><text x="114" y="208" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">C1(v${labState.c1})</text></g>
+            <g class="clickable-svg" onclick="toggleLab('c2')"><rect x="204" y="182" width="48" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="228" y="194" text-anchor="middle" font-size="8.5" font-weight="800">2·3·1</text><text x="228" y="208" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">C2(v${labState.c2})</text></g></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="108" y="88" width="40" height="34" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="25" y1="105" x2="108" y2="105" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(66, 105, 2, false, '2')}
+            <line x1="128" y1="88" x2="128" y2="36" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(128, 62, 2, true, '2')}
+            <text x="128" y="26" text-anchor="middle" font-size="17" font-weight="800" fill="${p2_on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="128" y1="122" x2="128" y2="180" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(128, 152, 3, true, '3 (C1)')}
+            <circle cx="128" cy="190" r="8" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="105" y="194" font-size="10.5" font-weight="800">C1</text>
+            <path d="M 148 105 H 222 V 180" fill="none" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(222, 146, 3, true, '3 (C2)')}
+            <circle cx="222" cy="190" r="8" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="236" y="194" font-size="10.5" font-weight="800">C2</text></svg>`;
+        exp.innerHTML = '<strong>Pràctica 2 (p. 8) — 1 bombeta des de 2 punts (2 commutadors):</strong> <code>F</code> entra a <code>C1(1)</code>; els bornes <code>2</code> i <code>3</code> van units amb 2 cables viatgers cap a <code>C2(2,3)</code>; de <code>C2(1)</code> ix el retorn a la bombeta. Tubs de <code>C1</code> i <code>C2</code>: <strong>3 ratlletes</strong>!';
+
+    } else if (curPractice === 'p3') {
+        const on = labState.sw1, b1 = labState.bulb1Broken;
+        ctrl.innerHTML = `<button class="btn ${on?'btn-success':'btn-primary'}" onclick="toggleLab('sw1')">🔘 Interruptor: ${on?'ON':'OFF'}</button>
+            <button class="btn ${b1?'btn-danger':''}" onclick="toggleLab('bulb1Broken')">💥 ${b1?'Reparar B1':'Simular B1 fosa'}</button>
+            <span class="lamp-badge ${on?'on':''}">${on?(b1?'💡 B2 SEGUEIX ENCESA!':'💡💡 DUES ENCESES'):'⚫ APAGADES'}</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="64" x2="115" y2="30" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="98" y1="64" x2="165" y2="30" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="115" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="${on&&!b1?'#ca8a04':'#1e293b'}">✕</text>
+            <text x="165" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="${on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="94" y1="78" x2="94" y2="122" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="94" cy="128" r="6" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="20" y1="24" x2="260" y2="24" stroke="#dc2626" stroke-width="2.8"/>
+            <line x1="20" y1="196" x2="260" y2="196" stroke="#2563eb" stroke-width="2.8"/>
+            <line x1="140" y1="24" x2="140" y2="56" stroke="#dc2626" stroke-width="2.8"/>
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><line x1="140" y1="56" x2="${on?140:162}" y2="88" stroke="${wireCol(on)}" stroke-width="3.4"/></g>
+            <path d="M 140 88 V 110 H 100 V 128 M 140 110 H 180 V 128" fill="none" stroke="${wireCol(on)}" stroke-width="2.6"/>
+            ${bulbSVG(100, 141, on && !b1, b1)}${bulbSVG(180, 141, on, false)}
+            <path d="M 100 154 V 176 H 180 V 154 M 140 176 V 196" fill="none" stroke="#2563eb" stroke-width="2.6"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="85" y="68" width="110" height="70" rx="4" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+            <path d="M 22 96 H 108 V 32 M 108 86 H 160 V 32" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+            <rect x="103" y="81" width="10" height="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+            <path d="M 22 110 H 133 V 182" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+            <path d="M 147 182 V 106 H 120 V 32 M 147 106 H 172 V 32" fill="none" stroke="${wireCol(on)}" stroke-width="2.6"/>
+            <rect x="142" y="101" width="10" height="10" fill="#fee2e2" stroke="#1e293b" stroke-width="1.6"/>
+            ${bulbSVG(114, 19, on && !b1, b1)}${bulbSVG(166, 19, on, false)}
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><rect x="118" y="182" width="44" height="32" rx="4" fill="${on?'#dcfce7':'#f8fafc'}" stroke="#334155" stroke-width="2"/><text x="140" y="203" text-anchor="middle" font-size="10" font-weight="800">${on?'ON':'OFF'}</text></g></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="118" y="88" width="44" height="34" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="35" y1="105" x2="118" y2="105" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(76, 105, 2, false, '2')}
+            <line x1="128" y1="88" x2="110" y2="38" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(118, 63, 2, true, '')}<text x="106" y="28" text-anchor="middle" font-size="16" font-weight="800">✕</text>
+            <line x1="152" y1="88" x2="170" y2="38" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(162, 63, 2, true, '2 cadascuna')}<text x="174" y="28" text-anchor="middle" font-size="16" font-weight="800">✕</text>
+            <line x1="140" y1="122" x2="140" y2="180" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(140, 152, 2, true, '2')}
+            <circle cx="140" cy="190" r="8" fill="#fff" stroke="#1e293b" stroke-width="2"/></svg>`;
+        exp.innerHTML = '<strong>Pràctica 3 (p. 9) — 2 bombetes des d\'1 punt (Paral·lel):</strong> En el Circuital apareixen <strong>2 regletes (quadratets)</strong> on es divideixen el Neutre i el Retorn cap a les 2 bombetes en paral·lel. Així, si es fon una bombeta, l\'altra continua encesa!';
+
+    } else if (curPractice === 'p4') {
+        ctrl.innerHTML = `<button class="btn btn-primary" onclick="toggleLab('c1')">🔀 C1 (v${labState.c1})</button>
+            <button class="btn btn-warning" onclick="toggleLab('cc1')">✖️ Creuament CC1 (${labState.cc1?'CREUAT ╳':'RECTE ═'})</button>
+            <button class="btn btn-primary" onclick="toggleLab('c2')">🔀 C2 (v${labState.c2})</button>
+            <span class="lamp-badge ${p4_on?'on':''}">${p4_on?'💡 ENCESA':'⚫ APAGADA'}</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="64" x2="140" y2="30" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="140" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="${p4_on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="94" y1="78" x2="94" y2="122" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="94" cy="128" r="5" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="77" y="132" font-size="9.5" font-weight="800">C1</text>
+            <path d="M 102 71 H 168 V 122" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="168" cy="128" r="5" fill="#fff" stroke="#ea580c" stroke-width="1.6"/><text x="168" y="144" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">CC1</text>
+            <path d="M 168 71 H 200 V 122" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="200" cy="128" r="5" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="202" y="144" text-anchor="middle" font-size="9.5" font-weight="800">C2</text>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="15" y1="16" x2="265" y2="16" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="15" y1="204" x2="265" y2="204" stroke="#2563eb" stroke-width="2.6"/>
+            <line x1="140" y1="16" x2="140" y2="34" stroke="#dc2626" stroke-width="2.6"/>
+            <g class="clickable-svg" onclick="toggleLab('c1')"><line x1="140" y1="34" x2="${labState.c1===2?108:172}" y2="56" stroke="#dc2626" stroke-width="3"/></g>
+            <text x="150" y="36" font-size="9.5" font-weight="800">C1</text>
+            <line x1="108" y1="56" x2="108" y2="78" stroke="${wireCol(p4_a)}" stroke-width="2.6"/>
+            <line x1="172" y1="56" x2="172" y2="78" stroke="${wireCol(p4_b)}" stroke-width="2.6"/>
+            <g class="clickable-svg" onclick="toggleLab('cc1')">
+                <rect x="96" y="76" width="88" height="42" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="3 2"/>
+                ${labState.cc1
+                    ? `<line x1="108" y1="80" x2="172" y2="114" stroke="${wireCol(p4_a)}" stroke-width="2.8"/><line x1="172" y1="80" x2="108" y2="114" stroke="${wireCol(p4_b)}" stroke-width="2.8"/>`
+                    : `<line x1="108" y1="80" x2="108" y2="114" stroke="${wireCol(p4_a)}" stroke-width="2.8"/><line x1="172" y1="80" x2="172" y2="114" stroke="${wireCol(p4_b)}" stroke-width="2.8"/>`}
+                <text x="190" y="101" font-size="10" font-weight="800" fill="#c2410c">CC1</text></g>
+            <line x1="108" y1="116" x2="108" y2="136" stroke="${wireCol(p4_a2)}" stroke-width="2.6"/>
+            <line x1="172" y1="116" x2="172" y2="136" stroke="${wireCol(p4_b2)}" stroke-width="2.6"/>
+            <g class="clickable-svg" onclick="toggleLab('c2')"><line x1="140" y1="158" x2="${labState.c2===2?108:172}" y2="136" stroke="${wireCol(p4_on)}" stroke-width="3"/></g>
+            <text x="150" y="160" font-size="9.5" font-weight="800">C2</text>
+            ${bulbSVG(140, 178, p4_on, false, 12)}
+            <line x1="140" y1="158" x2="140" y2="166" stroke="${wireCol(p4_on)}" stroke-width="2.6"/>
+            <line x1="140" y1="190" x2="140" y2="204" stroke="#2563eb" stroke-width="2.6"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="64" y="60" width="152" height="66" rx="4" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <path d="M 14 80 H 130 V 30" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <path d="M 14 96 H 50 V 182" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <path d="M 62 182 V 114 H 124 V 182" fill="none" stroke="${wireCol(p4_a)}" stroke-width="2.2"/>
+            <path d="M 74 182 V 104 H 136 V 182" fill="none" stroke="${wireCol(p4_b)}" stroke-width="2.2"/>
+            <path d="M 148 182 V 104 H 212 V 182" fill="none" stroke="${wireCol(p4_a2)}" stroke-width="2.2"/>
+            <path d="M 160 182 V 114 H 224 V 182" fill="none" stroke="${wireCol(p4_b2)}" stroke-width="2.2"/>
+            <path d="M 236 182 V 82 H 146 V 30" fill="none" stroke="${wireCol(p4_on)}" stroke-width="2.5"/>
+            ${bulbSVG(138, 17, p4_on, false, 12)}
+            <g class="clickable-svg" onclick="toggleLab('c1')"><rect x="40" y="182" width="44" height="30" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="62" y="201" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">C1(3)</text></g>
+            <g class="clickable-svg" onclick="toggleLab('cc1')"><rect x="116" y="182" width="52" height="30" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/><text x="142" y="201" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">CC1(4)</text></g>
+            <g class="clickable-svg" onclick="toggleLab('c2')"><rect x="202" y="182" width="44" height="30" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="224" y="201" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">C2(3)</text></g></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="115" y="80" width="48" height="32" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="25" y1="96" x2="115" y2="96" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(70, 96, 2, false, '2')}
+            <line x1="139" y1="80" x2="139" y2="34" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(139, 57, 2, true, '2')}
+            <text x="139" y="25" text-anchor="middle" font-size="16" font-weight="800" fill="${p4_on?'#ca8a04':'#1e293b'}">✕</text>
+            <path d="M 122 112 V 134 H 58 V 182" fill="none" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(58, 158, 3, true, '3')}<text x="58" y="199" text-anchor="middle" font-size="10.5" font-weight="800">C1</text>
+            <line x1="139" y1="112" x2="139" y2="182" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(139, 152, 4, true, '4!')}<text x="139" y="199" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">CC1</text>
+            <path d="M 156 112 V 134 H 222 V 182" fill="none" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(222, 158, 3, true, '3')}<text x="222" y="199" text-anchor="middle" font-size="10.5" font-weight="800">C2</text></svg>`;
+        exp.innerHTML = '<strong>Pràctica 4 (p. 10) — 1 bombeta des de 3 punts (Clau de creuament CC1):</strong> Tallem pel mig els 2 viatgers de P2 i posem <code>CC1</code> (4 bornes). El tub de <code>CC1</code> porta <strong>4 ratlletes</strong> (2 cables de C1 + 2 cap a C2)!';
+
+    } else if (curPractice === 'p5') {
+        ctrl.innerHTML = `<button class="btn btn-primary" onclick="toggleLab('c1')">🔀 C1 (v${labState.c1})</button>
+            <button class="btn btn-primary" onclick="toggleLab('c2')">🔀 C2 (v${labState.c2})</button>
+            <span class="lamp-badge ${p2_on?'on':''}">${p2_on?'💡💡 2 BOMBETES ENCESES':'⚫ APAGADES'}</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="64" x2="115" y2="30" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="98" y1="64" x2="165" y2="30" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="115" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="${p2_on?'#ca8a04':'#1e293b'}">✕</text>
+            <text x="165" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="${p2_on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="94" y1="78" x2="94" y2="122" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="94" cy="128" r="5" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="77" y="132" font-size="9.5" font-weight="800">C1</text>
+            <path d="M 102 71 H 188 V 122" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="188" cy="128" r="5" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="198" y="132" font-size="9.5" font-weight="800">C2</text>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="20" y1="20" x2="260" y2="20" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="20" y1="200" x2="260" y2="200" stroke="#2563eb" stroke-width="2.6"/>
+            <line x1="140" y1="20" x2="140" y2="38" stroke="#dc2626" stroke-width="2.6"/>
+            <g class="clickable-svg" onclick="toggleLab('c1')"><line x1="140" y1="38" x2="${labState.c1===2?112:168}" y2="62" stroke="#dc2626" stroke-width="3"/></g>
+            <line x1="112" y1="62" x2="112" y2="92" stroke="${wireCol(p2_w2)}" stroke-width="2.6"/>
+            <line x1="168" y1="62" x2="168" y2="92" stroke="${wireCol(p2_w3)}" stroke-width="2.6"/>
+            <g class="clickable-svg" onclick="toggleLab('c2')"><line x1="140" y1="116" x2="${labState.c2===2?112:168}" y2="92" stroke="${wireCol(p2_on)}" stroke-width="3"/></g>
+            <path d="M 140 116 V 132 H 104 V 146 M 140 132 H 176 V 146" fill="none" stroke="${wireCol(p2_on)}" stroke-width="2.6"/>
+            ${bulbSVG(104, 158, p2_on, false, 12)}${bulbSVG(176, 158, p2_on, false, 12)}
+            <path d="M 104 170 V 184 H 176 V 170 M 140 184 V 200" fill="none" stroke="#2563eb" stroke-width="2.6"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="78" y="64" width="114" height="70" rx="4" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+            <!-- N splits in regleta to 2 bulbs -->
+            <path d="M 16 90 H 102 V 32 M 102 82 H 154 V 32" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <rect x="97" y="77" width="9" height="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <!-- F to C1(1) -->
+            <path d="M 16 104 H 96 V 182" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <!-- Travelers -->
+            <path d="M 110 182 V 122 H 214 V 182" fill="none" stroke="${wireCol(p2_w2)}" stroke-width="2.3"/>
+            <path d="M 124 182 V 112 H 228 V 182" fill="none" stroke="${wireCol(p2_w3)}" stroke-width="2.3"/>
+            <!-- Return from C2(1) splits in regleta to 2 bulbs -->
+            <path d="M 240 182 V 98 H 116 V 32 M 168 98 V 32" fill="none" stroke="${wireCol(p2_on)}" stroke-width="2.5"/>
+            <rect x="163" y="93" width="9" height="9" fill="#fee2e2" stroke="#1e293b" stroke-width="1.5"/>
+            ${bulbSVG(109, 19, p2_on, false, 12)}${bulbSVG(161, 19, p2_on, false, 12)}
+            <g class="clickable-svg" onclick="toggleLab('c1')"><rect x="86" y="182" width="48" height="30" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="110" y="201" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">C1(3)</text></g>
+            <g class="clickable-svg" onclick="toggleLab('c2')"><rect x="204" y="182" width="48" height="30" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="228" y="201" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">C2(3)</text></g></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="108" y="88" width="44" height="34" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="25" y1="105" x2="108" y2="105" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(66, 105, 2, false, '2')}
+            <line x1="118" y1="88" x2="106" y2="38" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(112, 62, 2, true, '')}<text x="102" y="28" text-anchor="middle" font-size="16" font-weight="800">✕</text>
+            <line x1="142" y1="88" x2="156" y2="38" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(150, 62, 2, true, '2 cadascuna')}<text x="160" y="28" text-anchor="middle" font-size="16" font-weight="800">✕</text>
+            <line x1="130" y1="122" x2="130" y2="180" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(130, 152, 3, true, '3 (C1)')}<text x="106" y="194" font-size="10.5" font-weight="800">C1</text><circle cx="130" cy="190" r="7" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <path d="M 152 105 H 222 V 180" fill="none" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(222, 146, 3, true, '3 (C2)')}<text x="235" y="194" font-size="10.5" font-weight="800">C2</text><circle cx="222" cy="190" r="7" fill="#fff" stroke="#1e293b" stroke-width="2"/></svg>`;
+        exp.innerHTML = '<strong>Pràctica 5 (p. 11) — 2 bombetes des de 2 punts:</strong> És exactament <strong>P2 + P3</strong>! Dos commutadors (<code>C1</code>, <code>C2</code>, 3 cables cadascun) controlant dues bombetes connectades en paral·lel mitjançant 2 regletes dins la caixa.';
+
+    } else if (curPractice === 'p6') {
+        const on = labState.p1;
+        ctrl.innerHTML = `<button class="btn ${on?'btn-warning':'btn-primary'}" onclick="toggleLab('p1')">🔔 Polsador P1: ${on?'PREMUT!':'SOLTAT'}</button>
+            <span class="lamp-badge ${on?'on':''}">${on?'🔔 RIIIING!':'🔕 SILENCI'}</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="64" x2="140" y2="34" stroke="#1e293b" stroke-width="1.6"/>
+            <path d="M 130 34 A 10 10 0 0 1 150 34 Z" fill="${on?'#fef08a':'#fff'}" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="94" y1="78" x2="94" y2="122" stroke="#1e293b" stroke-width="1.6"/>
+            <circle cx="94" cy="128" r="6" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><circle cx="94" cy="128" r="2" fill="#1e293b"/>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="20" y1="28" x2="260" y2="28" stroke="#dc2626" stroke-width="3"/>
+            <line x1="20" y1="194" x2="260" y2="194" stroke="#2563eb" stroke-width="3"/>
+            <line x1="140" y1="28" x2="140" y2="64" stroke="#dc2626" stroke-width="3"/>
+            <g class="clickable-svg" onclick="toggleLab('p1')"><line x1="140" y1="64" x2="${on?140:158}" y2="96" stroke="${wireCol(on)}" stroke-width="3.4"/>
+            <line x1="164" y1="80" x2="180" y2="80" stroke="#334155" stroke-width="2"/><line x1="180" y1="72" x2="180" y2="88" stroke="#334155" stroke-width="2"/><text x="188" y="84" font-size="11" font-weight="800">P1</text></g>
+            <line x1="140" y1="96" x2="140" y2="128" stroke="${wireCol(on)}" stroke-width="3"/>
+            <path d="M 124 144 A 16 16 0 0 1 156 144 Z" fill="${on?'#fef08a':'#fff'}" stroke="${on?'#ea580c':'#1e293b'}" stroke-width="2.4"/>
+            <line x1="140" y1="144" x2="140" y2="194" stroke="#2563eb" stroke-width="3"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="95" y="68" width="90" height="70" rx="4" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+            <path d="M 22 96 H 133 V 34" fill="none" stroke="#2563eb" stroke-width="3"/>
+            <path d="M 22 110 H 133 V 182" fill="none" stroke="#dc2626" stroke-width="3"/>
+            <path d="M 147 182 V 34" fill="none" stroke="${wireCol(on)}" stroke-width="3"/>
+            <path d="M 124 34 A 16 16 0 0 1 156 34 Z" fill="${on?'#fef08a':'#fff'}" stroke="${on?'#ea580c':'#1e293b'}" stroke-width="2.2"/>
+            <g class="clickable-svg" onclick="toggleLab('p1')"><rect x="118" y="182" width="44" height="30" rx="4" fill="${on?'#ffedd5':'#f8fafc'}" stroke="#334155" stroke-width="2"/>
+            <circle cx="140" cy="197" r="6" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="140" cy="197" r="2" fill="#1e293b"/></g></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="120" y="88" width="40" height="36" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="35" y1="106" x2="120" y2="106" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(78, 106, 2, false, '2')}
+            <line x1="140" y1="88" x2="140" y2="36" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(140, 62, 2, true, '2')}
+            <path d="M 128 36 A 12 12 0 0 1 152 36 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <line x1="140" y1="124" x2="140" y2="180" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(140, 152, 2, true, '2')}
+            <circle cx="140" cy="190" r="8" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="140" cy="190" r="2.2" fill="#1e293b"/></svg>`;
+        exp.innerHTML = '<strong>Pràctica 6 (p. 12) — Timbre:</strong> Exactament igual que la Pràctica 1! Canvia l\'interruptor pel <strong>polsador ◉ (<code>P1</code>)</strong> i la bombeta pel <strong>timbre</strong>. Tots els tubs: <strong>2 ratlletes</strong>.';
+
+    } else if (curPractice === 'p7') {
+        ctrl.innerHTML = `<span class="lamp-badge on">🔌 ENDOLL SEMPRE AMB TENSIÓ · Línia 2,5 mm²</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="78" x2="94" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M 86 146 A 8 8 0 0 1 102 146" fill="none" stroke="#16a34a" stroke-width="2.2"/>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="20" y1="28" x2="260" y2="28" stroke="#dc2626" stroke-width="3.4"/><text x="20" y="18" font-size="11" font-weight="800">Fase (2,5 mm²)</text>
+            <line x1="20" y1="194" x2="260" y2="194" stroke="#2563eb" stroke-width="3.4"/><text x="20" y="212" font-size="11" font-weight="800" fill="#2563eb">Neutre (2,5 mm²)</text>
+            <line x1="140" y1="28" x2="140" y2="94" stroke="#dc2626" stroke-width="3.4"/>
+            <circle cx="140" cy="112" r="17" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/><circle cx="134" cy="112" r="2.8" fill="#1e293b"/><circle cx="146" cy="112" r="2.8" fill="#1e293b"/>
+            <line x1="140" y1="129" x2="140" y2="194" stroke="#2563eb" stroke-width="3.4"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="95" y="68" width="90" height="70" rx="4" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+            <path d="M 22 94 H 132 V 182" fill="none" stroke="#2563eb" stroke-width="3.2"/><text x="8" y="97" font-size="10" font-weight="800" fill="#2563eb">N</text>
+            <path d="M 22 110 H 148 V 182" fill="none" stroke="#dc2626" stroke-width="3.2"/><text x="8" y="114" font-size="10" font-weight="800">F</text>
+            <rect x="118" y="182" width="44" height="32" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><circle cx="134" cy="198" r="3" fill="#1e293b"/><circle cx="146" cy="198" r="3" fill="#1e293b"/></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="120" y="80" width="40" height="36" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="35" y1="98" x2="120" y2="98" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(78, 98, 2, false, '2 (2,5 mm²)')}
+            <line x1="140" y1="116" x2="140" y2="176" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(140, 146, 2, true, '2 (F+N)')}
+            <path d="M 130 188 A 10 10 0 0 1 150 188" fill="none" stroke="#1e293b" stroke-width="2.2"/></svg>`;
+        exp.innerHTML = '<strong>Pràctica 7 (p. 13) — Connexió d\'un endoll:</strong> Sense interruptor! <code>F</code> i <code>N</code> (de <strong>2,5 mm²</strong>) baixen directes de la caixa fins a l\'endoll. Tubs: <strong>2 i 2 ratlletes</strong>.';
+
+    } else if (curPractice === 'p8') {
+        const on = labState.sw1;
+        ctrl.innerHTML = `<button class="btn ${on?'btn-success':'btn-primary'}" onclick="toggleLab('sw1')">🔘 Interruptor llum (1,5 mm²): ${on?'ON':'OFF'}</button>
+            <span class="lamp-badge ${on?'on':''}">${on?'💡 Llum ON + 🔌 Endoll ON':'⚫ Llum OFF · 🔌 Endoll ON'}</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="64" x2="140" y2="30" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="140" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="${on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="90" y1="78" x2="90" y2="122" stroke="#1e293b" stroke-width="1.6"/><circle cx="90" cy="128" r="5.5" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M 98 78 V 144" fill="none" stroke="#16a34a" stroke-width="1.6"/><path d="M 92 152 A 6 6 0 0 1 104 152" fill="none" stroke="#16a34a" stroke-width="2"/>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="15" y1="20" x2="265" y2="20" stroke="#dc2626" stroke-width="2.2"/><text x="15" y="13" font-size="9.5" font-weight="800">F (1,5)</text>
+            <line x1="15" y1="40" x2="265" y2="40" stroke="#1e293b" stroke-width="3"/><text x="15" y="53" font-size="9.5" font-weight="800">F (2,5)</text>
+            <line x1="15" y1="184" x2="265" y2="184" stroke="#2563eb" stroke-width="2.2"/><text x="220" y="178" font-size="9.5" font-weight="800" fill="#2563eb">N (1,5)</text>
+            <line x1="15" y1="204" x2="265" y2="204" stroke="#1d4ed8" stroke-width="3"/><text x="220" y="217" font-size="9.5" font-weight="800" fill="#1d4ed8">N (2,5)</text>
+            <!-- Endoll 2,5 -->
+            <line x1="85" y1="40" x2="85" y2="96" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="85" cy="112" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/><circle cx="80" cy="112" r="2.4" fill="#1e293b"/><circle cx="90" cy="112" r="2.4" fill="#1e293b"/>
+            <path d="M 85 126 V 178 A 6 6 0 0 1 85 190 V 204" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+            <!-- Llum 1,5 -->
+            <path d="M 185 20 V 34 A 6 6 0 0 1 185 46 V 70" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><line x1="185" y1="70" x2="${on?185:205}" y2="100" stroke="${wireCol(on)}" stroke-width="3"/></g>
+            <line x1="185" y1="100" x2="185" y2="128" stroke="${wireCol(on)}" stroke-width="2.4"/>
+            ${bulbSVG(185, 141, on, false, 12)}
+            <line x1="185" y1="153" x2="185" y2="184" stroke="#2563eb" stroke-width="2.4"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="88" y="64" width="110" height="76" rx="4" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <text x="4" y="80" font-size="8.5" font-weight="800" fill="#1d4ed8">N 2,5</text><path d="M 34 76 H 168 V 182" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+            <text x="4" y="95" font-size="8.5" font-weight="800" fill="#2563eb">N 1,5</text><path d="M 34 91 H 134 V 30" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+            <text x="4" y="110" font-size="8.5" font-weight="800">F 2,5</text><path d="M 34 106 H 182 V 182" fill="none" stroke="#1e293b" stroke-width="2.8"/>
+            <text x="4" y="125" font-size="8.5" font-weight="800" fill="#dc2626">F 1,5</text><path d="M 34 121 H 104 V 182" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+            <path d="M 118 182 V 131 H 148 V 30" fill="none" stroke="${wireCol(on)}" stroke-width="2.3"/>
+            ${bulbSVG(141, 17, on, false, 12)}
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><rect x="94" y="182" width="34" height="30" rx="4" fill="${on?'#dcfce7':'#f8fafc'}" stroke="#334155" stroke-width="1.8"/><text x="111" y="201" text-anchor="middle" font-size="9" font-weight="800">${on?'ON':'OFF'}</text></g>
+            <rect x="158" y="182" width="34" height="30" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><circle cx="170" cy="197" r="2.8" fill="#1e293b"/><circle cx="180" cy="197" r="2.8" fill="#1e293b"/></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="115" y="86" width="46" height="34" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="25" y1="103" x2="115" y2="103" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(70, 103, 4, false, '4! (1,5+2,5)')}
+            <line x1="138" y1="86" x2="138" y2="36" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(138, 61, 2, true, '2')}<text x="138" y="26" text-anchor="middle" font-size="16" font-weight="800">✕</text>
+            <line x1="124" y1="120" x2="102" y2="182" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(112, 152, 2, true, '2')}<circle cx="100" cy="190" r="7" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <line x1="152" y1="120" x2="174" y2="182" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(164, 152, 2, true, '2')}<path d="M 166 192 A 8 8 0 0 1 182 192" fill="none" stroke="#1e293b" stroke-width="2"/></svg>`;
+        exp.innerHTML = '<strong>Pràctica 8 (p. 14) — Endoll + Bombeta:</strong> Com hi ha llum (<code>1,5 mm²</code>) i endoll (<code>2,5 mm²</code>), entren <strong>4 cables</strong> a la caixa (<strong>4 ratlletes</strong> al tub d\'entrada!). Mai barregem les dues línies.';
+
+    } else if (curPractice === 'p9') {
+        const on = labState.sw1, ring = labState.p1;
+        ctrl.innerHTML = `<button class="btn ${on?'btn-success':'btn-primary'}" onclick="toggleLab('sw1')">🔘 Interruptor: ${on?'ON':'OFF'}</button>
+            <button class="btn ${ring?'btn-warning':'btn-primary'}" onclick="toggleLab('p1')">🔔 Polsador timbre: ${ring?'RING!':'OFF'}</button>
+            <span class="lamp-badge ${(on||ring)?'on':''}">${on?'💡 ON':'⚫'} · ${ring?'🔔 RING':'🔕'} · 🔌🔌 2 Endolls ON</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="64" x2="115" y2="32" stroke="#1e293b" stroke-width="1.5"/>
+            <path d="M 106 32 A 9 9 0 0 1 124 32 Z" fill="${ring?'#fef08a':'#fff'}" stroke="#1e293b" stroke-width="1.6"/>
+            <line x1="98" y1="64" x2="160" y2="30" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="160" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="${on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="88" y1="78" x2="88" y2="122" stroke="#1e293b" stroke-width="1.5"/><circle cx="88" cy="128" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><circle cx="88" cy="128" r="1.6" fill="#1e293b"/>
+            <line x1="100" y1="78" x2="100" y2="122" stroke="#1e293b" stroke-width="1.5"/><circle cx="100" cy="128" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+            <path d="M 102 71 H 188 V 142" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+            <path d="M 182 150 A 6 6 0 0 1 194 150 M 196 150 A 6 6 0 0 1 208 150" fill="none" stroke="#16a34a" stroke-width="1.8"/>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="10" y1="18" x2="270" y2="18" stroke="#dc2626" stroke-width="2"/><text x="10" y="12" font-size="9" font-weight="800">F(1,5)</text>
+            <line x1="10" y1="36" x2="270" y2="36" stroke="#1e293b" stroke-width="2.8"/><text x="10" y="48" font-size="9" font-weight="800">F(2,5)</text>
+            <line x1="10" y1="184" x2="270" y2="184" stroke="#2563eb" stroke-width="2"/><text x="232" y="179" font-size="9" font-weight="800" fill="#2563eb">N(1,5)</text>
+            <line x1="10" y1="202" x2="270" y2="202" stroke="#1d4ed8" stroke-width="2.8"/><text x="232" y="215" font-size="9" font-weight="800" fill="#1d4ed8">N(2,5)</text>
+            <!-- Bombeta (1,5) -->
+            <path d="M 65 18 V 30 A 5 5 0 0 1 65 42 V 66" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><line x1="65" y1="66" x2="${on?65:80}" y2="94" stroke="${wireCol(on)}" stroke-width="2.8"/></g>
+            <line x1="65" y1="94" x2="65" y2="122" stroke="${wireCol(on)}" stroke-width="2.2"/>${bulbSVG(65, 134, on, false, 11)}
+            <line x1="65" y1="145" x2="65" y2="184" stroke="#2563eb" stroke-width="2.2"/>
+            <!-- Timbre (1,5) -->
+            <path d="M 130 18 V 30 A 5 5 0 0 1 130 42 V 66" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+            <g class="clickable-svg" onclick="toggleLab('p1')"><line x1="130" y1="66" x2="${ring?130:145}" y2="94" stroke="${wireCol(ring)}" stroke-width="2.8"/></g>
+            <line x1="130" y1="94" x2="130" y2="126" stroke="${wireCol(ring)}" stroke-width="2.2"/>
+            <path d="M 118 140 A 12 12 0 0 1 142 140 Z" fill="${ring?'#fef08a':'#fff'}" stroke="${ring?'#ea580c':'#1e293b'}" stroke-width="2"/>
+            <line x1="130" y1="140" x2="130" y2="184" stroke="#2563eb" stroke-width="2.2"/>
+            <!-- 2 Endolls (2,5) -->
+            <line x1="190" y1="36" x2="190" y2="96" stroke="#1e293b" stroke-width="2.6"/><circle cx="190" cy="108" r="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <path d="M 190 120 V 179 A 5 5 0 0 1 190 189 V 202" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+            <line x1="235" y1="36" x2="235" y2="96" stroke="#1e293b" stroke-width="2.6"/><circle cx="235" cy="108" r="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <path d="M 235 120 V 179 A 5 5 0 0 1 235 189 V 202" fill="none" stroke="#1d4ed8" stroke-width="2.6"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="74" y="54" width="122" height="104" rx="4" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <!-- 4 inputs left -->
+            <text x="3" y="72" font-size="8" font-weight="800" fill="#1d4ed8">N2,5</text>
+            <path d="M 28 69 H 170 V 80 H 235 M 170 80 V 134 H 235" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+            <rect x="165" y="75" width="9" height="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+            <text x="3" y="88" font-size="8" font-weight="800">F2,5</text>
+            <path d="M 28 85 H 155 V 92 H 235 M 155 92 V 146 H 235" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <rect x="150" y="88" width="9" height="9" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="3" y="108" font-size="8" font-weight="800" fill="#2563eb">N1,5</text>
+            <path d="M 28 105 H 104 V 28 M 104 68 H 152 V 28" fill="none" stroke="#2563eb" stroke-width="2.1"/>
+            <rect x="99" y="64" width="9" height="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="3" y="128" font-size="8" font-weight="800" fill="#dc2626">F1,5</text>
+            <path d="M 28 125 H 104 V 184 M 104 125 H 152 V 184" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+            <rect x="99" y="121" width="9" height="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+            <!-- Returns -->
+            <path d="M 116 184 V 28" fill="none" stroke="${wireCol(ring)}" stroke-width="2.1"/>
+            <path d="M 164 184 V 28" fill="none" stroke="${wireCol(on)}" stroke-width="2.1"/>
+            <!-- Top: Bell + Bulb -->
+            <path d="M 98 28 A 12 12 0 0 1 122 28 Z" fill="${ring?'#fef08a':'#fff'}" stroke="#1e293b" stroke-width="1.8"/>
+            ${bulbSVG(158, 17, on, false, 11)}
+            <!-- Bottom: P1 + Int -->
+            <g class="clickable-svg" onclick="toggleLab('p1')"><rect x="96" y="184" width="28" height="26" rx="3" fill="${ring?'#ffedd5':'#f8fafc'}" stroke="#334155" stroke-width="1.6"/><text x="110" y="201" text-anchor="middle" font-size="8.5" font-weight="800">P1</text></g>
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><rect x="144" y="184" width="28" height="26" rx="3" fill="${on?'#dcfce7':'#f8fafc'}" stroke="#334155" stroke-width="1.6"/><text x="158" y="201" text-anchor="middle" font-size="8.5" font-weight="800">Int</text></g>
+            <!-- Right: 2 sockets -->
+            <rect x="235" y="72" width="28" height="28" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/><circle cx="245" cy="86" r="2.2"/><circle cx="253" cy="86" r="2.2"/>
+            <rect x="235" y="126" width="28" height="28" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/><circle cx="245" cy="140" r="2.2"/><circle cx="253" cy="140" r="2.2"/></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="108" y="82" width="56" height="48" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="25" y1="106" x2="108" y2="106" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(66, 106, 4, false, '4!')}
+            <line x1="120" y1="82" x2="120" y2="34" stroke="#1e293b" stroke-width="2"/>${ticksSVG(120, 58, 2, true, '')}<path d="M 110 34 A 10 10 0 0 1 130 34 Z" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="152" y1="82" x2="152" y2="34" stroke="#1e293b" stroke-width="2"/>${ticksSVG(152, 58, 2, true, '2')}<text x="152" y="26" text-anchor="middle" font-size="15" font-weight="800">✕</text>
+            <line x1="120" y1="130" x2="120" y2="182" stroke="#1e293b" stroke-width="2"/>${ticksSVG(120, 156, 2, true, '')}<circle cx="120" cy="190" r="7" fill="#fff" stroke="#1e293b" stroke-width="1.8"/><circle cx="120" cy="190" r="2" fill="#1e293b"/>
+            <line x1="152" y1="130" x2="152" y2="182" stroke="#1e293b" stroke-width="2"/>${ticksSVG(152, 156, 2, true, '2')}<circle cx="152" cy="190" r="7" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="164" y1="94" x2="225" y2="94" stroke="#1e293b" stroke-width="2"/>${ticksSVG(194, 94, 2, false, '2')}<path d="M 235 86 A 8 8 0 0 0 235 102" fill="none" stroke="#16a34a" stroke-width="2"/>
+            <line x1="164" y1="118" x2="225" y2="118" stroke="#1e293b" stroke-width="2"/>${ticksSVG(194, 118, 2, false, '2')}<path d="M 235 110 A 8 8 0 0 0 235 126" fill="none" stroke="#16a34a" stroke-width="2"/></svg>`;
+        exp.innerHTML = '<strong>Pràctica 9 (p. 15) — 2 endolls + 1 timbre + 1 bombeta:</strong> Dins la caixa hi ha <strong>4 regletes</strong> (on es divideixen <code>F 1,5</code>, <code>N 1,5</code>, <code>F 2,5</code> i <code>N 2,5</code>). L\'entrada porta <strong>4 ratlletes</strong> i tots els 6 tubs d\'eixida en porten <strong>2</strong>! <em>Consell:</em> dibuixa la caixa ben gran com vas fer a baix de la p. 15.';
+
+    } else if (curPractice === 'p10') {
+        const simpleOn = labState.sw1;
+        ctrl.innerHTML = `<button class="btn ${simpleOn?'btn-success':'btn-primary'}" onclick="toggleLab('sw1')">🔘 Int. B1: ${simpleOn?'ON':'OFF'}</button>
+            <button class="btn btn-primary" onclick="toggleLab('c1')">🔀 C1 (v${labState.c1})</button>
+            <button class="btn btn-warning" onclick="toggleLab('cc1')">✖️ CC1 (${labState.cc1?'╳':'═'})</button>
+            <button class="btn btn-primary" onclick="toggleLab('c2')">🔀 C2 (v${labState.c2})</button>
+            <span class="lamp-badge ${(simpleOn||p4_on)?'on':''}">B1:${simpleOn?'💡':'⚫'} · B2+B3:${p4_on?'💡💡':'⚫⚫'} · 🔌×3 ON</span>`;
+        tBox.innerHTML = roomBaseSVG(`
+            <line x1="94" y1="64" x2="108" y2="30" stroke="#1e293b" stroke-width="1.3"/><text x="108" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="${simpleOn?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="96" y1="64" x2="140" y2="30" stroke="#1e293b" stroke-width="1.3"/><text x="140" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="${p4_on?'#ca8a04':'#1e293b'}">✕</text>
+            <line x1="98" y1="64" x2="172" y2="30" stroke="#1e293b" stroke-width="1.3"/><text x="172" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="${p4_on?'#ca8a04':'#1e293b'}">✕</text>
+            <text x="140" y="108" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af">1 Int + C1 + CC1 + C2</text>
+            <text x="140" y="124" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">+ 3 Endolls (2,5 mm²)</text>`);
+        fBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <line x1="8" y1="15" x2="272" y2="15" stroke="#dc2626" stroke-width="2"/><text x="8" y="10" font-size="8.5" font-weight="800">F(1,5)</text>
+            <line x1="8" y1="30" x2="272" y2="30" stroke="#1e293b" stroke-width="2.6"/><text x="8" y="40" font-size="8.5" font-weight="800">F(2,5)</text>
+            <line x1="8" y1="192" x2="272" y2="192" stroke="#2563eb" stroke-width="2"/><text x="235" y="187" font-size="8.5" font-weight="800" fill="#2563eb">N(1,5)</text>
+            <line x1="8" y1="208" x2="272" y2="208" stroke="#1d4ed8" stroke-width="2.6"/><text x="210" y="218" font-size="8.5" font-weight="800" fill="#15803d">N(2,5) ✓ corregit!</text>
+            <!-- Branca 1: Int + B1 -->
+            <path d="M 42 15 V 25 A 4 4 0 0 1 42 35 V 62" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><line x1="42" y1="62" x2="${simpleOn?42:55}" y2="88" stroke="${wireCol(simpleOn)}" stroke-width="2.6"/></g>
+            <line x1="42" y1="88" x2="42" y2="124" stroke="${wireCol(simpleOn)}" stroke-width="2"/>${bulbSVG(42, 134, simpleOn, false, 10)}
+            <line x1="42" y1="144" x2="42" y2="192" stroke="#2563eb" stroke-width="2"/>
+            <!-- Branca 2: C1 + CC1 + C2 + 2 bombetes -->
+            <path d="M 115 15 V 25 A 4 4 0 0 1 115 35 V 46" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <g class="clickable-svg" onclick="toggleLab('c1')"><line x1="115" y1="46" x2="${labState.c1===2?96:134}" y2="62" stroke="#dc2626" stroke-width="2.5"/></g>
+            <line x1="96" y1="62" x2="96" y2="76" stroke="${wireCol(p4_a)}" stroke-width="2"/><line x1="134" y1="62" x2="134" y2="76" stroke="${wireCol(p4_b)}" stroke-width="2"/>
+            <g class="clickable-svg" onclick="toggleLab('cc1')"><rect x="88" y="75" width="54" height="28" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+                ${labState.cc1 ? `<line x1="96" y1="78" x2="134" y2="100" stroke="${wireCol(p4_a)}" stroke-width="2.2"/><line x1="134" y1="78" x2="96" y2="100" stroke="${wireCol(p4_b)}" stroke-width="2.2"/>`
+                              : `<line x1="96" y1="78" x2="96" y2="100" stroke="${wireCol(p4_a)}" stroke-width="2.2"/><line x1="134" y1="78" x2="134" y2="100" stroke="${wireCol(p4_b)}" stroke-width="2.2"/>`}</g>
+            <line x1="96" y1="102" x2="96" y2="114" stroke="${wireCol(p4_a2)}" stroke-width="2"/><line x1="134" y1="102" x2="134" y2="114" stroke="${wireCol(p4_b2)}" stroke-width="2"/>
+            <g class="clickable-svg" onclick="toggleLab('c2')"><line x1="115" y1="130" x2="${labState.c2===2?96:134}" y2="114" stroke="${wireCol(p4_on)}" stroke-width="2.5"/></g>
+            <path d="M 115 130 V 142 H 96 V 150 M 115 142 H 134 V 150" fill="none" stroke="${wireCol(p4_on)}" stroke-width="2"/>
+            ${bulbSVG(96, 159, p4_on, false, 9)}${bulbSVG(134, 159, p4_on, false, 9)}
+            <path d="M 96 168 V 178 H 134 V 168 M 115 178 V 192" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <!-- 3 Endolls (2,5) -->
+            <line x1="180" y1="30" x2="180" y2="96" stroke="#1e293b" stroke-width="2.3"/><circle cx="180" cy="106" r="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><path d="M 180 116 V 187 A 4 4 0 0 1 180 197 V 208" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+            <line x1="215" y1="30" x2="215" y2="96" stroke="#1e293b" stroke-width="2.3"/><circle cx="215" cy="106" r="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><path d="M 215 116 V 187 A 4 4 0 0 1 215 197 V 208" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+            <line x1="250" y1="30" x2="250" y2="96" stroke="#1e293b" stroke-width="2.3"/><circle cx="250" cy="106" r="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><path d="M 250 116 V 187 A 4 4 0 0 1 250 197 V 208" fill="none" stroke="#1d4ed8" stroke-width="2.3"/></svg>`;
+        cBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="46" y="42" width="166" height="130" rx="5" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <!-- 4 inputs left -->
+            <text x="2" y="65" font-size="7.5" font-weight="800" fill="#1d4ed8">N2,5</text>
+            <path d="M 24 62 H 75 V 184 M 75 62 H 235 M 192 62 V 146 H 235" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="71" y="58" width="8" height="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3"/>
+            <text x="2" y="82" font-size="7.5" font-weight="800">F2,5</text>
+            <path d="M 24 79 H 88 V 184 M 88 79 H 235 M 184 79 V 156 H 235" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <rect x="84" y="75" width="8" height="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.3"/>
+            <text x="2" y="102" font-size="7.5" font-weight="800" fill="#2563eb">N1,5</text>
+            <path d="M 24 99 H 100 V 24 M 100 50 H 140 V 24 M 140 50 H 178 V 24" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+            <rect x="96" y="46" width="8" height="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+            <text x="2" y="122" font-size="7.5" font-weight="800" fill="#dc2626">F1,5</text>
+            <path d="M 24 119 H 118 V 184 M 118 119 H 164 V 184" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <rect x="114" y="115" width="8" height="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+            <!-- Return B1 -->
+            <path d="M 128 184 V 24" fill="none" stroke="${wireCol(simpleOn)}" stroke-width="1.8"/>
+            <!-- Travelers C1 -> CC1 -> C2 -> B2 & B3 (clean bundle right) -->
+            <path d="M 172 184 V 132 H 235 M 180 184 V 126 H 235" fill="none" stroke="${wireCol(p4_a)}" stroke-width="1.6"/>
+            <path d="M 235 112 H 196 V 95 H 235 M 235 104 H 204 V 102 H 235" fill="none" stroke="${wireCol(p4_a2)}" stroke-width="1.5"/>
+            <path d="M 235 88 H 152 V 24 M 152 56 H 190 V 24" fill="none" stroke="${wireCol(p4_on)}" stroke-width="1.8"/>
+            <rect x="148" y="52" width="8" height="8" fill="#fee2e2" stroke="#1e293b" stroke-width="1.3"/>
+            <!-- Top 3 bulbs -->
+            ${bulbSVG(106, 14, simpleOn, false, 9)}${bulbSVG(146, 14, p4_on, false, 9)}${bulbSVG(184, 14, p4_on, false, 9)}
+            <!-- Bottom: E1, Int, C1 -->
+            <rect x="66" y="184" width="28" height="24" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text x="80" y="199" text-anchor="middle" font-size="8" font-weight="800">E1</text>
+            <g class="clickable-svg" onclick="toggleLab('sw1')"><rect x="110" y="184" width="28" height="24" rx="3" fill="${simpleOn?'#dcfce7':'#f8fafc'}" stroke="#334155" stroke-width="1.4"/><text x="124" y="199" text-anchor="middle" font-size="8" font-weight="800">Int</text></g>
+            <g class="clickable-svg" onclick="toggleLab('c1')"><rect x="158" y="184" width="30" height="24" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/><text x="173" y="199" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">C1</text></g>
+            <!-- Right: E2, C2, CC1, E3 -->
+            <rect x="235" y="54" width="32" height="22" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/><text x="251" y="68" text-anchor="middle" font-size="8" font-weight="800">E2</text>
+            <g class="clickable-svg" onclick="toggleLab('c2')"><rect x="235" y="80" width="32" height="22" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/><text x="251" y="94" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">C2</text></g>
+            <g class="clickable-svg" onclick="toggleLab('cc1')"><rect x="235" y="106" width="32" height="28" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/><text x="251" y="123" text-anchor="middle" font-size="8" font-weight="800" fill="#c2410c">CC1</text></g>
+            <rect x="235" y="140" width="32" height="22" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/><text x="251" y="154" text-anchor="middle" font-size="8" font-weight="800">E3</text></svg>`;
+        uBox.innerHTML = `<svg viewBox="0 0 280 220">
+            <rect x="104" y="76" width="60" height="58" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="20" y1="105" x2="104" y2="105" stroke="#1e293b" stroke-width="2.2"/>${ticksSVG(62, 105, 4, false, '4!')}
+            <!-- 3 bulbs top -->
+            <line x1="114" y1="76" x2="102" y2="30" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(108, 52, 2, true, '')}<text x="100" y="22" text-anchor="middle" font-size="13" font-weight="800">✕</text>
+            <line x1="134" y1="76" x2="134" y2="30" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(134, 52, 2, true, '')}<text x="134" y="22" text-anchor="middle" font-size="13" font-weight="800">✕</text>
+            <line x1="154" y1="76" x2="166" y2="30" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(160, 52, 2, true, '2 c/u')}<text x="168" y="22" text-anchor="middle" font-size="13" font-weight="800">✕</text>
+            <!-- Bottom: E1(2), Int(2), C1(3) -->
+            <line x1="112" y1="134" x2="72" y2="184" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(92, 160, 2, true, '')}<text x="68" y="200" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">E1 (2)</text>
+            <line x1="134" y1="134" x2="134" y2="184" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(134, 160, 2, true, '')}<text x="134" y="200" text-anchor="middle" font-size="9.5" font-weight="800">Int (2)</text>
+            <line x1="156" y1="134" x2="196" y2="184" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(176, 160, 3, true, '')}<text x="200" y="200" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">C1 (3)</text>
+            <!-- Right: E2(2), C2(3), CC1(4), E3(2) -->
+            <line x1="164" y1="84" x2="232" y2="66" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(200, 75, 2, false, '')}<text x="242" y="68" font-size="9" font-weight="800" fill="#15803d">E2(2)</text>
+            <line x1="164" y1="98" x2="232" y2="96" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(200, 97, 3, false, '')}<text x="242" y="99" font-size="9" font-weight="800" fill="#1d4ed8">C2(3)</text>
+            <line x1="164" y1="112" x2="232" y2="122" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(200, 117, 4, false, '')}<text x="242" y="126" font-size="9" font-weight="800" fill="#c2410c">CC1(4)</text>
+            <line x1="164" y1="126" x2="232" y2="148" stroke="#1e293b" stroke-width="1.8"/>${ticksSVG(200, 138, 2, false, '')}<text x="242" y="152" font-size="9" font-weight="800" fill="#15803d">E3(2)</text></svg>`;
+        exp.innerHTML = '<strong>Pràctica 10 (p. 16) — Habitació completa <span class="tag tag-fix">Corregit F(2,5) → N(2,5)</span>:</strong> Combina TOTES les peces anteriors! 1 bombeta simple (<code>Int</code>, 2 cables) + 2 bombetes des de 3 punts (<code>C1</code>: 3, <code>CC1</code>: 4, <code>C2</code>: 3) + 3 endolls en paral·lel (<code>2,5 mm²</code>, 2 cables cadascun). <em>Important:</em> a la p. 16 dels apunts s\'havia escrit <code>F(2,5)</code> a la línia blava de baix per error; és <strong><code>N(2,5)</code></strong>!';
+    }
+}
+
+/* ======================== FASE 2: PLÀNOL p. 17 ======================== */
+const roomsData = {
+    dorm: '<strong>🛏️ Dormitori:</strong> 2 punts de llum (<code>✕</code>), commutadors a l\'entrada i entre els llits (<code>C1</code>, <code>C2</code> o <code>CC1</code> si són 3 punts) per apagar des del llit, i endolls (<code>C2</code>, 2,5 mm²) a les tauletes i escriptori.',
+    salon: '<strong>🛋️ Saló-menjador:</strong> 2 punts de llum (<code>✕</code>, zona sofà + zona taula) amb interruptor doble o commutadors a l\'entrada del saló, més diversos endolls (<code>C2</code>, 2,5 mm²) per a TV, làmpada de peu, etc.',
+    aseo: '<strong>🚿 Bany (Aseo):</strong> 1 punt de llum al sostre (i opcional al mirall) amb interruptor al costat de la porta, i endoll del circuit <strong>C5</strong> prop del lavabo (sempre lluny de la banyera per seguretat!).',
+    recibidor: '<strong>🚪 Rebedor (Recibidor):</strong> Ací va el <strong>Quadre privat de comandament i protecció</strong> just al costat de la porta d\'entrada, el timbre (<code>P6</code>) i un punt de llum central.',
+    cocina: '<strong>🍳 Cuina:</strong> Punt de llum central (<code>C1</code>) amb interruptor a l\'entrada, endolls d\'encimera (<code>C5</code>), circuit exclusiu <strong>C3 (25 A · 6 mm²)</strong> per a forn i vitroceràmica, i circuit <strong>C4 (20 A o 3×16 A)</strong> per a rentadora/rentavaixelles/termo.'
+};
+function showRoom(key) {
+    ['dorm','salon','aseo','recibidor','cocina'].forEach(r => {
+        document.getElementById('rm-' + r).setAttribute('fill', r === key ? '#dbeafe' : '#f8fafc');
+    });
+    document.getElementById('roomInfo').innerHTML = roomsData[key];
+}
+
+/* ======================== FASE 3: CALCULADORA + TOTS ELS 14 PROBLEMES ======================== */
+const piaCalibers = [10, 16, 20, 25, 32, 40, 50, 60];
+function pickPIA(I) { return piaCalibers.find(c => c >= I) || '> 60'; }
+
+function runCalc() {
+    let p = parseFloat(document.getElementById('calcP').value) || 0;
+    const unit = document.getElementById('calcUnit').value;
+    const V = parseFloat(document.getElementById('calcV').value) || 220;
+    const sim = (parseFloat(document.getElementById('calcSim').value) || 100) / 100;
+    const h = parseFloat(document.getElementById('calcH').value) || 0;
+    const price = parseFloat(document.getElementById('calcPrice').value) || 0;
+    let pW = unit === 'kW' ? p * 1000 : (unit === 'CV' ? p * 735.5 : p);
+    const pEff = pW * sim, I = pEff / V, pia = pickPIA(I), E = (pEff / 1000) * h, cost = E * price;
+    document.getElementById('calcOut').innerHTML = `
+        <strong>Potència efectiva:</strong> ${pEff.toFixed(1).replace('.',',')} W (${(pEff/1000).toFixed(3).replace('.',',')} kW) &nbsp;|&nbsp;
+        <strong>Intensitat:</strong> <code>${pEff.toFixed(1)} / ${V} = <strong>${I.toFixed(2).replace('.',',')} A</strong></code> → <strong>PIA: ${pia} A</strong><br>
+        <strong>Energia (${h} h):</strong> <strong>${E.toFixed(3).replace('.',',')} kWh</strong> &nbsp;|&nbsp; <strong>Cost:</strong> <strong>${cost.toFixed(2).replace('.',',')} €</strong>`;
+    document.getElementById('calcPiaStrip').innerHTML = piaCalibers.map(c => `<span class="pia-chip ${c===pia?'selected':''}">${c} A</span>`).join('');
+}
+
+const ins4Problems = [
+    {
+        id: 'i4-1', tag: 'INS4 · Ex. 1',
+        text: 'Calcula l\'energia consumida per una planxa d\'un bar al llarg de <strong>8 hores</strong> de funcionament, si la seua potència nominal és de <strong>3.500 W</strong>.',
+        fields: [{ id: 'e', label: 'Energia (kWh)', ans: 28, tol: 0.1 }],
+        sol: '1) Passem la potència a kW: <code>P = 3.500 W ÷ 1.000 = 3,5 kW</code>.<br>2) Apliquem <code>E = P · t = 3,5 kW · 8 h = <strong>28 kWh</strong></code>.'
+    },
+    {
+        id: 'i4-2', tag: 'INS4 · Ex. 2 (Corregit cts → €)',
+        text: 'Calcula el <strong>cost econòmic (€)</strong> del funcionament de la planxa anterior al llarg d\'un mes (<strong>30 dies</strong>), si el cost del kWh és de <strong>20 cèntims d\'euro</strong>.',
+        fields: [{ id: 'c', label: 'Cost (€)', ans: 168, tol: 0.5 }],
+        sol: '1) Energia en 30 dies: <code>E = 28 kWh/dia · 30 dies = 840 kWh</code>.<br>2) Cost: <code>840 kWh · 0,20 €/kWh = <strong>168 €</strong></code>. <em>(Als apunts es va quedar en 16.800 cts: cal dividir per 100 per passar-ho a euros!).</em>'
+    },
+    {
+        id: 'i4-3', tag: 'INS4 · Ex. 3',
+        text: 'Calcula l\'energia consumida en un dia per <strong>25 tubs fluorescents de 40 W</strong> d\'una nau industrial que funcionen una mitjana de <strong>12 hores al dia</strong>.',
+        fields: [{ id: 'e', label: 'Energia (kWh)', ans: 12, tol: 0.1 }],
+        sol: '1) Potència total: <code>P = 25 · 40 W = 1.000 W = 1 kW</code>.<br>2) Energia diària: <code>E = 1 kW · 12 h = <strong>12 kWh</strong></code>.'
+    },
+    {
+        id: 'i4-4', tag: 'INS4 · Ex. 4',
+        text: 'Quanta energia consumeixen <strong>3 motors de 2 CV</strong> connectats al llarg d\'<strong>1 hora</strong>? (<code>1 CV = 735,5 W</code>).',
+        fields: [{ id: 'e', label: 'Energia (kWh)', ans: 4.413, tol: 0.05 }],
+        sol: '1) Passem CV a W: <code>P = 3 motors · 2 CV · 735,5 W/CV = 4.413 W = 4,413 kW</code>.<br>2) Energia en 1 h: <code>E = 4,413 kW · 1 h = <strong>4,413 kWh</strong></code> (solució arrodonida del full: <code>4,4 kWh</code>).'
+    },
+    {
+        id: 'i4-5', tag: 'INS4 · Ex. 5 (380 V · Corregit nom PIA)',
+        text: 'Quin és el <strong>PIA mínim</strong> per al circuit dels 3 motors de l\'exercici anterior si la instal·lació industrial és a <strong>380 V</strong>?',
+        fields: [{ id: 'i', label: 'Intensitat (A)', ans: 11.61, tol: 0.15 }, { id: 'pia', label: 'PIA (A)', ans: 16, tol: 0, isPia: true }],
+        sol: '1) Intensitat: <code>I = P / V = 4.413 W / 380 V = <strong>11,61 A</strong></code>.<br>2) Calibre normalitzat immediatament superior: <strong>PIA de 16 A</strong> <em>(no «Cable de 16 A»!)</em>.'
+    },
+    {
+        id: 'i4-6', tag: 'INS4 · Ex. 6 (Corregit 355→358 W)',
+        text: 'Enllumenat d\'una casa: <strong>6 incandescents de 60 W</strong>, <strong>2 incandescents de 100 W</strong> i <strong>12 de baix consum de 13 W</strong>. Calcula: a) P total; b) P al 60%; c) Energia al 50%, 2 h/dia durant 1 setmana (7 dies).',
+        fields: [
+            { id: 'a', label: 'a) P total (W)', ans: 716, tol: 0.5 },
+            { id: 'b', label: 'b) P 60% (W)', ans: 429.6, tol: 0.5 },
+            { id: 'c', label: 'c) E setmana (kWh)', ans: 5.012, tol: 0.03 }
+        ],
+        sol: 'a) <code>P = 6·60 + 2·100 + 12·13 = 360 + 200 + 156 = <strong>716 W</strong></code>.<br>b) Al 60%: <code>716 · 0,60 = <strong>429,6 W</strong></code>.<br>c) Al 50%: <code>716 · 0,50 = <strong>358 W</strong> = 0,358 kW</code> <em>(corregint el 355 W de p. 22)</em>. Temps: <code>2 h/dia · 7 dies = 14 h</code> → <code>E = 0,358 · 14 = <strong>5,012 kWh</strong></code>.'
+    },
+    {
+        id: 'i4-7', tag: 'INS4 · Ex. 7 (No fet als apunts!)',
+        text: 'Repeteix l\'exercici 6 substituint les incandescents per baix consum de la taula (<code>60 W → 13 W</code>; <code>100 W → 20 W</code>): a) P total; b) P al 60%; c) Energia al 50%, 2 h/dia en 1 setmana.',
+        fields: [
+            { id: 'a', label: 'a) P total (W)', ans: 274, tol: 0.5 },
+            { id: 'b', label: 'b) P 60% (W)', ans: 164.4, tol: 0.5 },
+            { id: 'c', label: 'c) E setmana (kWh)', ans: 1.918, tol: 0.03 }
+        ],
+        sol: 'a) <code>6·13 + 2·20 + 12·13 = 78 + 40 + 156 = <strong>274 W</strong></code> (estalvi del 61,7%!).<br>b) Al 60%: <code>274 · 0,60 = <strong>164,4 W</strong></code>.<br>c) Al 50%: <code>137 W = 0,137 kW</code> → <code>E = 0,137 · 14 h = <strong>1,918 kWh</strong></code>.'
+    },
+    {
+        id: 'i4-8', tag: 'INS4 · Ex. 8 (No fet als apunts!)',
+        text: 'El circuit d\'enllumenat d\'una casa de camp (<code>220 V</code>) té <strong>10 làmpades de baix consum d\'11 W</strong>. Calcula el calibre del PIA normalitzat.',
+        fields: [{ id: 'i', label: 'Intensitat (A)', ans: 0.5, tol: 0.05 }, { id: 'pia', label: 'PIA (A)', ans: 10, tol: 0, isPia: true }],
+        sol: '1) <code>P = 10 · 11 W = 110 W</code>.<br>2) <code>I = 110 W / 220 V = <strong>0,5 A</strong></code> → Calibre mínim normalitzat: <strong>PIA de 10 A</strong>.'
+    },
+    {
+        id: 'i4-9', tag: 'INS4 · Ex. 9 (No fet als apunts!)',
+        text: 'En una cotxera-taller (<code>220 V</code>) hi ha 2 circuits independents: <strong>eines</strong> (màxim 2 eines de <code>1.000 W</code>) i <strong>enllumenat</strong> (5 punts de llum de <code>60 W</code>). Calcula els PIAs dels dos circuits.',
+        fields: [
+            { id: 'pe', label: 'PIA eines (A)', ans: 16, tol: 0, isPia: true },
+            { id: 'pl', label: 'PIA enllumenat (A)', ans: 10, tol: 0, isPia: true }
+        ],
+        sol: '• <strong>Circuit eines:</strong> <code>P = 2 · 1.000 = 2.000 W</code> → <code>I = 2.000 / 220 = 9,09 A</code> → Solució del full: <strong>PIA de 16 A</strong> (perquè és un circuit d\'endolls de força <code>C2</code> de 16 A i <code>9,09 A</code> queda massa ajustat a 10 A).<br>• <strong>Circuit enllumenat:</strong> <code>P = 5 · 60 = 300 W</code> → <code>I = 300 / 220 = 1,36 A</code> → <strong>PIA de 10 A</strong>.'
+    }
+];
+
+const ins5Problems = [
+    {
+        id: 'i5-1', tag: 'INS5 · Ex. 1',
+        text: 'Cuina (<code>220 V</code>) amb rentavaixelles (<code>2.500 W</code>), forn (<code>2.000 W</code>), microones (<code>800 W</code>) i vitroceràmica (<code>3.000 W</code>). Calcula el PIA si el factor d\'utilització és del <strong>60%</strong>.',
+        fields: [{ id: 'i', label: 'Intensitat (A)', ans: 22.64, tol: 0.2 }, { id: 'pia', label: 'PIA (A)', ans: 25, tol: 0, isPia: true }],
+        sol: '1) <code>P_total = 2500 + 2000 + 800 + 3000 = 8.300 W</code>.<br>2) Al 60%: <code>8.300 · 0,6 = 4.980 W</code>.<br>3) <code>I = 4.980 / 220 = <strong>22,64 A</strong></code> → <strong>PIA de 25 A</strong>.'
+    },
+    {
+        id: 'i5-2', tag: 'INS5 · Ex. 2',
+        text: 'Una cuina (<code>220 V</code>) té un <strong>PIA de 25 A</strong>, amb forn (<code>2.350 W</code>), rentavaixelles (<code>2.100 W</code>), vitroceràmica (<code>1.950 W</code>) i un grill (<code>1.500 W</code>). Quina potència màxima suporta el PIA? Poden funcionar els 3 primers alhora?',
+        fields: [{ id: 'pm', label: 'Potència màxima PIA (W)', ans: 5500, tol: 1 }],
+        sol: '1) <strong>Potència màxima:</strong> <code>P_max = V · I = 220 V · 25 A = <strong>5.500 W</strong></code>.<br>2) Els 3 primers sumen <code>2350 + 2100 + 1950 = 6.400 W &gt; 5.500 W</code> → <strong>NO poden funcionar els 3 alhora</strong>; només de 2 en 2 (forn+rentav. = 4.450 W; forn+vitro = 4.300 W; rentav.+vitro = 4.050 W).<br>3) Amb el <strong>grill (1.500 W)</strong>: qualsevol combinació de 3 amb el grill supera 5.500 W (fins i tot la menor: <code>2100 + 1950 + 1500 = 5.550 W &gt; 5.500 W</code> → dispararia el PIA!).'
+    },
+    {
+        id: 'i5-3', tag: 'INS5 · Ex. 3 (Corregit nom PIA)',
+        text: 'En la cuina anterior (<code>220 V</code>), quin <strong>PIA mínim</strong> cal posar perquè puguen funcionar <strong>tots 4 electrodomèstics alhora</strong> (forn + rentavaixelles + vitro + grill)?',
+        fields: [{ id: 'i', label: 'Intensitat (A)', ans: 35.91, tol: 0.2 }, { id: 'pia', label: 'PIA (A)', ans: 40, tol: 0, isPia: true }],
+        sol: '1) <code>P_total = 2350 + 2100 + 1950 + 1500 = 7.900 W</code>.<br>2) <code>I = 7.900 / 220 = <strong>35,91 A</strong></code> → Calibre superior: <strong>PIA de 40 A</strong> <em>(no «Cable 40 A»)</em>.'
+    },
+    {
+        id: 'i5-4', tag: 'INS5 · Ex. 4 (Nota 220V vs 230V)',
+        text: 'Taller mecànic (<code>220 V</code>): elevador (<code>4,2 kW</code>), compressor (<code>2 CV</code>) i trepant (<code>1,5 kW</code>). Calcula: a) P total (kW); b) PIA; c) Energia en 2 hores/dia.',
+        fields: [
+            { id: 'p', label: 'a) P total (kW)', ans: 7.171, tol: 0.05 },
+            { id: 'pia', label: 'b) PIA a 220V (A)', ans: 40, tol: 0, isPia: true },
+            { id: 'e', label: 'c) Energia (kWh)', ans: 14.34, tol: 0.08 }
+        ],
+        sol: 'a) Compressor: <code>2 · 735,5 = 1.471 W</code> → <code>P_total = 4.200 + 1.471 + 1.500 = 7.171 W = <strong>7,17 kW</strong></code>.<br>b) <code>I = 7.171 / 220 = <strong>32,60 A</strong></code> → A 220 V passa de 32 A, així que correspon <strong>PIA de 40 A</strong> <em>(Nota: el full imprés posa 32 A perquè a 230 V dona 31,18 A; el teu càlcul a 220 V amb 40 A és totalment coherent!)</em>.<br>c) <code>E = 7,171 kW · 2 h = <strong>14,34 kWh</strong></code>.'
+    },
+    {
+        id: 'i5-5', tag: 'INS5 · Ex. 5 (CORREGIT: 380 V!)',
+        text: 'Petita fàbrica de motors (<strong>380 V</strong>): <strong>2 motors de 3 CV</strong>, <strong>4 motors de 5 kW</strong> i <strong>3 motors de 10 CV</strong>. Calcula: a) P total (kW); b) Intensitat dels motors de major potència; c) Intensitat màxima total.',
+        fields: [
+            { id: 'a', label: 'a) P total (kW)', ans: 46.48, tol: 0.15 },
+            { id: 'b', label: 'b) I motors grans (A)', ans: 58.07, tol: 0.35 },
+            { id: 'c', label: 'c) I màxima total (A)', ans: 122.31, tol: 0.6 }
+        ],
+        sol: 'a) <code>2·3·735,5 = 4.413 W</code> · <code>4·5.000 = 20.000 W</code> · <code>3·10·735,5 = 22.065 W</code> → Total: <code>46.478 W ≈ <strong>46,48 kW</strong></code>.<br>b) Els motors més potents són els 3 de 10 CV (<code>10 CV = 7.355 W > 5.000 W</code>). En fàbrica dividim per <strong>380 V</strong> (NO 220 V!): <code>I = 22.065 / 380 = <strong>58,07 A</strong></code> <em>(≈ 58,11 A amb 736 W/CV)</em>.<br>c) <code>I_max = 46.478 / 380 = <strong>122,31 A</strong></code> <em>(≈ 122,4 A amb 736 W/CV)</em>.'
+    }
+];
+
+function renderProblemGroup(list, hostId) {
+    document.getElementById(hostId).innerHTML = list.map(ex => `
+        <div class="exercise-card">
+            <div class="exercise-header">
+                <div style="flex:1;"><strong>${ex.text}</strong></div>
+                <span class="tag tag-orange">${ex.tag}</span>
+            </div>
+            <div class="input-row">
+                ${ex.fields.map(f => f.isPia
+                    ? `<label>${f.label}: <select id="in-${ex.id}-${f.id}"><option value="">—</option>${piaCalibers.map(c=>`<option value="${c}">${c} A</option>`).join('')}</select></label>`
+                    : `<label>${f.label}: <input type="number" step="any" id="in-${ex.id}-${f.id}"></label>`
+                ).join('')}
+                <button class="btn btn-sm btn-primary" onclick="checkProblem('${ex.id}')">Comprovar</button>
+                <button class="btn btn-sm" onclick="toggleSol('sol-${ex.id}')">👁️ Resolució pas a pas</button>
+            </div>
+            <div class="feedback" id="fb-${ex.id}"></div>
+            <div class="solution-box" id="sol-${ex.id}">${ex.sol}</div>
+        </div>
+    `).join('');
+}
+
+const allProblems = [...ins4Problems, ...ins5Problems];
+function checkProblem(id) {
+    const ex = allProblems.find(e => e.id === id);
+    let ok = true, bad = [];
+    ex.fields.forEach(f => {
+        const val = parseFloat(document.getElementById(`in-${id}-${f.id}`).value);
+        if (isNaN(val) || Math.abs(val - f.ans) > f.tol) { ok = false; bad.push(f.label); }
+    });
+    const fb = document.getElementById('fb-' + id);
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
+    fb.innerHTML = ok ? '✅ Perfecte! Ben resolt!' : '❌ Revisa: ' + bad.join(', ') + ' (clica «Resolució pas a pas»).';
+}
+function toggleSol(id) { document.getElementById(id).classList.toggle('show'); }
+
+let randAns = {};
+function generateRandomProblem() {
+    const isFactory = Math.random() > 0.5, V = isFactory ? 380 : 220;
+    const nMotors = Math.floor(Math.random() * 3) + 1, cv = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
+    const extraW = [1000, 1500, 2000, 2500, 3000][Math.floor(Math.random() * 5)];
+    const pTotal = nMotors * cv * 735.5 + extraW, I = pTotal / V, pia = pickPIA(I);
+    randAns = { pTotal, I, pia, V };
+    document.getElementById('randomProblemContainer').innerHTML = `
+        <div class="exercise-card" style="border:2px solid var(--primary); background:#eff6ff;">
+            <div class="exercise-header"><strong>🎲 Repte aleatori (${isFactory?'Nau industrial · 380 V':'Taller domèstic · 220 V'}):</strong><span class="tag tag-blue">Pràctica extra</span></div>
+            <p style="margin:4px 0 10px;">Funcionen alhora <strong>${nMotors} motor(s) de ${cv} CV</strong> + una màquina de <strong>${extraW} W</strong> a <strong>${V} V</strong>.</p>
+            <div class="input-row">
+                <label>P total (W): <input type="number" step="any" id="r-p"></label>
+                <label>I (A): <input type="number" step="any" id="r-i"></label>
+                <label>PIA: <select id="r-pia"><option value="">—</option>${piaCalibers.map(c=>`<option value="${c}">${c} A</option>`).join('')}</select></label>
+                <button class="btn btn-sm btn-primary" onclick="checkRand()">Comprovar</button>
+                <button class="btn btn-sm" onclick="toggleSol('sol-rand')">👁️ Solució</button>
+            </div>
+            <div class="feedback" id="fb-rand"></div>
+            <div class="solution-box" id="sol-rand"><code>P = ${nMotors}·${cv}·735,5 + ${extraW} = <strong>${pTotal.toFixed(1)} W</strong></code> · <code>I = ${pTotal.toFixed(1)} / ${V} = <strong>${I.toFixed(2)} A</strong></code> → <strong>PIA de ${pia} A</strong>.</div>
+        </div>`;
+}
+function checkRand() {
+    const ok = Math.abs(parseFloat(document.getElementById('r-p').value) - randAns.pTotal) <= 2 &&
+               Math.abs(parseFloat(document.getElementById('r-i').value) - randAns.I) <= 0.25 &&
+               parseFloat(document.getElementById('r-pia').value) === randAns.pia;
+    const fb = document.getElementById('fb-rand');
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
+    fb.innerHTML = ok ? '✅ Clavat a la primera!' : `❌ Revisa els càlculs (tensió ${randAns.V} V). Clica «Solució».`;
+}
+
+/* ======================== FASE 4: TIMER & EXAM ======================== */
+let examSeconds = 30 * 60, timerInterval = null;
+function renderTimer() {
+    document.getElementById('examTimer').textContent = String(Math.floor(examSeconds/60)).padStart(2,'0') + ':' + String(examSeconds%60).padStart(2,'0');
+}
+function startTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+        if (examSeconds > 0) { examSeconds--; renderTimer(); }
+        else { pauseTimer(); alert('⏱️ Temps acabat! Corregiu ara el simulacre.'); }
+    }, 1000);
+}
+function pauseTimer() { clearInterval(timerInterval); timerInterval = null; }
+function resetTimer() { pauseTimer(); examSeconds = 30 * 60; renderTimer(); }
+
+function setFb(id, ok, msg) {
+    const el = document.getElementById(id);
+    el.className = 'feedback show ' + (ok ? 'ok' : 'err');
+    el.innerHTML = msg;
+}
+function gradeExam() {
+    let score = 0;
+    const q1a = document.getElementById('ex-q1a').value === 'ok', q1b = document.getElementById('ex-q1b').value === 'ok';
+    score += (q1a ? 0.5 : 0) + (q1b ? 0.5 : 0);
+    setFb('fb-q1', q1a && q1b, (q1a && q1b) ? '✅ 1/1 pt — Correcte!' : '❌ a) reduir intensitat i evitar pèrdues per efecte Joule; b) presa de terra + ID.');
+
+    document.querySelectorAll('.exam-check:checked').forEach(ch => score += parseFloat(ch.dataset.pts));
+
+    const q3ok = Math.abs(parseFloat(document.getElementById('ex-q3').value) - 360) <= 0.5;
+    if (q3ok) score += 0.5;
+    setFb('fb-q3', q3ok, q3ok ? '✅ 0,5/0,5 pts — 360 kWh!' : '❌ Solució: 12.810 − 12.450 = <strong>360 kWh</strong>.');
+
+    const tOk = [
+        Number(document.getElementById('ex-q4-in').value) === 4,
+        Number(document.getElementById('ex-q4-c1').value) === 3,
+        Number(document.getElementById('ex-q4-c2').value) === 3,
+        Number(document.getElementById('ex-q4-b').value) === 2,
+        Number(document.getElementById('ex-q4-e').value) === 2
+    ].filter(Boolean).length;
+    score += tOk * 0.2;
+    setFb('fb-q4', tOk === 5, tOk === 5 ? '✅ Ratlletes perfectes! (4, 3, 3, 2, 2).' : '❌ Ratlletes correctes: Entrada <strong>4</strong>, C1 <strong>3</strong>, C2 <strong>3</strong>, Bombeta <strong>2</strong>, Endoll <strong>2</strong>.');
+
+    const q5p = Math.abs(parseFloat(document.getElementById('ex-q5a-p').value) - 5100) <= 5;
+    const q5pia = Number(document.getElementById('ex-q5a-pia').value) === 25;
+    const q5e = Math.abs(parseFloat(document.getElementById('ex-q5b-e').value) - 108) <= 0.5;
+    const q5c = Math.abs(parseFloat(document.getElementById('ex-q5b-c').value) - 21.6) <= 0.2;
+    score += (q5p ? 0.4 : 0) + (q5pia ? 0.45 : 0) + (q5e ? 0.45 : 0) + (q5c ? 0.45 : 0);
+    setFb('fb-q5', q5p && q5pia && q5e && q5c, (q5p && q5pia && q5e && q5c) ? '✅ 1,75/1,75 pts — Impecable!' : '❌ a) <code>5.100 W</code> → <code>23,18 A</code> → <strong>PIA 25 A</strong>. b) <code>108 kWh</code> → <strong>21,60 €</strong>.');
+
+    const q6p = Math.abs(parseFloat(document.getElementById('ex-q6-p').value) - 9384) <= 5;
+    const q6i = Math.abs(parseFloat(document.getElementById('ex-q6-i').value) - 24.69) <= 0.25;
+    const q6pia = Number(document.getElementById('ex-q6-pia').value) === 25;
+    score += (q6p ? 0.6 : 0) + (q6i ? 0.6 : 0) + (q6pia ? 0.55 : 0);
+    setFb('fb-q6', q6p && q6i && q6pia, (q6p && q6i && q6pia) ? '✅ 1,75/1,75 pts — 380 V dominats!' : '❌ <code>9.384 W</code> → <code>9.384/380 = 24,69 A</code> → <strong>PIA 25 A</strong>.');
+
+    const banner = document.getElementById('examScoreBanner');
+    banner.className = 'score-banner show';
+    banner.innerHTML = `🎯 Nota del simulacre: <span style="font-size:1.35rem; color:var(--primary-dark);">${score.toFixed(2).replace('.',',')} / 10</span>` +
+        (score >= 8 ? ' — Preparadíssima per a dimarts! 🚀' : score >= 5 ? ' — Molt bé! Repassa el que ha eixit en roig.' : ' — Repassa els punts en roig i torna-ho a provar!');
+}
+function resetExam() {
+    document.querySelectorAll('#phase-4 input[type="number"], #phase-4 select').forEach(el => el.value = '');
+    document.querySelectorAll('#phase-4 input[type="checkbox"]').forEach(el => el.checked = false);
+    document.querySelectorAll('#phase-4 .feedback').forEach(el => el.className = 'feedback');
+    document.getElementById('examScoreBanner').className = 'score-banner';
+}
+
+/* ======================== INIT ======================== */
+updateJoule();
+showEnllac(0);
+showInvoice(0);
+renderPanel();
+renderLab();
+runCalc();
+renderProblemGroup(ins4Problems, 'ins4List');
+renderProblemGroup(ins5Problems, 'ins5List');
+renderTimer();
+</script>
+</body>
+</html>
