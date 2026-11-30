@@ -290,16 +290,57 @@
 
         code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; color: #0f172a; }
 
+        /* Especial Examen styles */
+        .tab-btn.tab-exam-special {
+            background: #fdf2f8; border-color: #f9a8d4; color: #be185d;
+        }
+        .tab-btn.tab-exam-special:hover {
+            background: #fce7f3; border-color: #ec4899; color: #9d174d;
+        }
+        .tab-btn.tab-exam-special.active {
+            background: linear-gradient(135deg, #db2777, #2563eb);
+            color: #fff; border-color: #db2777;
+            box-shadow: 0 4px 14px rgba(219, 39, 119, 0.28);
+        }
+        .exam-roadmap {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px; margin: 12px 0;
+        }
+        .roadmap-item {
+            border: 1px solid var(--border); border-left: 4px solid #db2777;
+            border-radius: 10px; padding: 10px 12px; background: #fff;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+        }
+        .roadmap-item strong { font-size: 0.92rem; color: #0f172a; }
+        .roadmap-item span { font-size: 0.81rem; color: var(--text-muted); }
+        .step-btn {
+            border: 1px solid #cbd5e1; background: #fff; color: var(--text);
+            padding: 6px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+            cursor: pointer; transition: all 0.15s;
+        }
+        .step-btn.active { background: #db2777; color: #fff; border-color: #db2777; }
+        .cheat-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px; margin-top: 10px;
+        }
+        .cheat-box {
+            border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 12px 14px;
+            background: #f8fafc; font-size: 0.87rem;
+        }
+        .cheat-box h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--primary-dark); }
+        .cheat-box ul { margin: 0; padding-left: 17px; }
+        .cheat-box li { margin-bottom: 4px; }
+
         /* Print Styles */
         .print-only { display: none; }
         @media print {
             body { background: #fff; padding: 0; }
             .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
-            .no-print, .nav-tabs, .timer-bar, .btn, .feedback, .solution-box, .score-banner { display: none !important; }
+            .no-print, .nav-tabs, .timer-bar, .btn, .feedback, .solution-box, .score-banner, .lab-controls { display: none !important; }
             .phase-section { display: none !important; }
-            #phase-4 { display: block !important; }
+            .phase-section.active { display: block !important; }
             .print-only { display: block; }
-            .phase-card, .exercise-card { box-shadow: none; border: 1px solid #94a3b8; break-inside: avoid; }
+            .phase-card, .exercise-card, .cheat-box { box-shadow: none; border: 1px solid #94a3b8; break-inside: avoid; }
             input, select { border: none; border-bottom: 1px solid #334155; border-radius: 0; }
         }
         @media (max-width: 640px) {
@@ -323,16 +364,170 @@
     </header>
 
     <nav class="nav-tabs no-print" role="tablist">
-        <button class="tab-btn active" onclick="switchTab('phase-1', this)">📚 Fase 1 · Teoria, Quadre i Factura (p. 1–6)</button>
-        <button class="tab-btn" onclick="switchTab('phase-2', this)">🔌 Fase 2 · Les 10 Pràctiques i Plànol (p. 7–17)</button>
-        <button class="tab-btn" onclick="switchTab('phase-3', this)">🧮 Fase 3 · Fórmules i Tots els Problemes (p. 18–22)</button>
-        <button class="tab-btn" onclick="switchTab('phase-4', this)">📝 Fase 4 · Simulacre d'Examen</button>
+        <button class="tab-btn tab-exam-special active" id="tab-phase-0" onclick="switchTab('phase-0', this)">🎯 Especial Examen (El Saló + Xuleta)</button>
+        <button class="tab-btn" id="tab-phase-1" onclick="switchTab('phase-1', this)">📚 Fase 1 · Teoria i Quadre (p. 1–6)</button>
+        <button class="tab-btn" id="tab-phase-2" onclick="switchTab('phase-2', this)">🔌 Fase 2 · 10 Pràctiques i Plànol (p. 7–17)</button>
+        <button class="tab-btn" id="tab-phase-3" onclick="switchTab('phase-3', this)">🧮 Fase 3 · Fórmules i 14 Problemes (p. 18–22)</button>
+        <button class="tab-btn" id="tab-phase-4" onclick="switchTab('phase-4', this)">📝 Fase 4 · Simulacre Cronometrat</button>
     </nav>
+
+    <!-- ===================================================================== -->
+    <!-- FASE 0: ESPECIAL EXAMEN DE DEMÀ (LES 6 PARTS + EL SALÓ + PLÀNOL p.17) -->
+    <!-- ===================================================================== -->
+    <section id="phase-0" class="phase-section active">
+        <div class="print-only" style="margin-bottom:10px; border-bottom:2px solid #0f172a; padding-bottom:6px;">
+            <h2 style="margin:0;">Xuleta Visual d'Examen — Instal·lacions Elèctriques (4t ESO)</h2>
+        </div>
+
+        <!-- 0.1 Mapa de les 6 parts exactes de l'examen -->
+        <div class="phase-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <h2 class="section-title" style="margin:0;">🎯 Les 6 Parts Exactes de l'Examen <span class="tag tag-exam">Full de ruta final</span></h2>
+                <button class="btn btn-sm btn-primary no-print" onclick="window.print()">🖨️ Imprimir aquesta xuleta + Saló</button>
+            </div>
+            <div class="exam-roadmap">
+                <div class="roadmap-item">
+                    <div><strong>1. Plànol (p. 17)</strong><br><span>Situar quadre, bombetes, interruptors/commutadors i endolls a les 5 estances.</span></div>
+                    <a href="#bloc-planol-examen" class="btn btn-sm no-print" style="text-decoration:none; width:fit-content;">↓ Veure plànol resolt</a>
+                </div>
+                <div class="roadmap-item">
+                    <div><strong>2. Teoria (p. 1–2)</strong><br><span>CC vs CA (fotovoltaica), transport 20→220 kV, <strong>efecte Joule</strong> i 6 parts d'enllaç.</span></div>
+                    <button class="btn btn-sm no-print" style="width:fit-content;" onclick="jumpTab('phase-1')">→ Anar a Teoria</button>
+                </div>
+                <div class="roadmap-item">
+                    <div><strong>3. Problemes (INS4/INS5)</strong><br><span><code>I=P/V</code>, <code>E=P·t</code>, <code>1 CV=735,5 W</code>, simultaneïtat, PIAs i <code>220 V / 380 V</code>.</span></div>
+                    <button class="btn btn-sm no-print" style="width:fit-content;" onclick="jumpTab('phase-3')">→ Practicar Problemes</button>
+                </div>
+                <div class="roadmap-item" style="border-left-color:#2563eb; background:#eff6ff;">
+                    <div><strong>4. 1 Habitació: EL SALÓ</strong><br><span>Dibuixar <strong>Funcional i Circuital</strong> separant <code>1,5 mm²</code> i <code>2,5 mm²</code>!</span></div>
+                    <a href="#bloc-salo-sim" class="btn btn-sm btn-primary no-print" style="text-decoration:none; width:fit-content;">↓ Simulador del Saló</a>
+                </div>
+                <div class="roadmap-item">
+                    <div><strong>5. Quadre Comandament (p. 4)</strong><br><span>Multifilar complet: <code>ICP → IG → ID → 5 PIAs</code> en paral·lel + barra de terra verda.</span></div>
+                    <button class="btn btn-sm no-print" style="width:fit-content;" onclick="jumpTab('phase-1')">→ Simular Quadre</button>
+                </div>
+                <div class="roadmap-item">
+                    <div><strong>6. Definicions (p. 3)</strong><br><span>Què talla i a qui protegeix: <code>ICP, IGA, ID, PIAs</code> i <code>Presa de terra</code>.</span></div>
+                    <a href="#bloc-xuleta-flash" class="btn btn-sm no-print" style="text-decoration:none; width:fit-content;">↓ Repàs llampec</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 0.2 SIMULADOR INTERACTIU DEL SALÓ (FUNCIONAL + CIRCUITAL PAS A PAS) -->
+        <div class="phase-card" id="bloc-salo-sim">
+            <h2 class="section-title">🛋️ Simulador del Saló (Plànol p. 17) — Funcional i Circuital Pas a Pas <span class="tag tag-exam">Clau d'Examen</span></h2>
+            <p style="margin-top:0; font-size:0.93rem;">El Saló del plànol té <strong>2 zones de llum</strong> (taula de menjador + sofà/TV) i <strong>2 endolls</strong> (TV + sofà). Tria la variant que preferisques dibuixar, prova els interruptors i usa els <strong>4 passos de dibuix</strong> per aprendre a fer el Circuital sense cap embolic:</p>
+
+            <div class="practice-pills no-print" style="margin-bottom:10px;">
+                <button class="practice-pill active" id="salonOptA" onclick="setSalonOpt('A')">⭐ Opció A (Recomanada): 2 bombetes des de 2 punts (C1, C2) + 2 endolls</button>
+                <button class="practice-pill" id="salonOptB" onclick="setSalonOpt('B')">🔀 Opció B (Zones separades): 1 bombeta simple (taula) + 1 commutada (sofà) + 2 endolls</button>
+            </div>
+
+            <div class="lab-controls no-print" id="salonControls"></div>
+
+            <!-- 4-step progressive Circuital builder -->
+            <div class="no-print" style="display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:12px; padding:10px 12px; background:#fdf2f8; border:1px solid #fbcfe8; border-radius:10px;">
+                <strong style="font-size:0.84rem; color:#9d174d;">✏️ Com dibuixar el Circuital pas a pas:</strong>
+                <button class="step-btn" id="sStep1" onclick="setSalonStep(1)">Pas 1 · Caixa + 4 entrades</button>
+                <button class="step-btn" id="sStep2" onclick="setSalonStep(2)">Pas 2 · Endolls (2,5 mm²)</button>
+                <button class="step-btn" id="sStep3" onclick="setSalonStep(3)">Pas 3 · Neutre llums (1,5)</button>
+                <button class="step-btn active" id="sStep4" onclick="setSalonStep(4)">Pas 4 · Fase + Viatgers + Retorn (Complet)</button>
+            </div>
+
+            <div class="callout warn" id="salonStepNote" style="margin-top:0;"></div>
+
+            <div class="grid-2">
+                <div class="lab-view">
+                    <div class="lab-view-title">1. Esquema Funcional del Saló <span style="font-size:0.74rem; color:var(--text-muted);">1,5 mm² + 2,5 mm² separats</span></div>
+                    <div class="svg-wrap" id="salonFuncionalSvg"></div>
+                </div>
+                <div class="lab-view">
+                    <div class="lab-view-title">2. Esquema Circuital del Saló <span style="font-size:0.74rem; color:var(--text-muted);">Caixa gran + regletes □</span></div>
+                    <div class="svg-wrap" id="salonCircuitalSvg"></div>
+                </div>
+            </div>
+
+            <div class="callout success" id="salonUnifilarSummary" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- 0.3 PLÀNOL COMPLET DE LA P. 17 RESOLT -->
+        <div class="phase-card" id="bloc-planol-examen">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                <h2 class="section-title" style="margin:0;">🏠 Plànol Complet de la Vivenda (p. 17) Resolt <span class="tag tag-purple">Les 5 estances</span></h2>
+                <button class="btn btn-sm btn-primary no-print" id="planolModeBtn" onclick="togglePlanolMode()">🙈 Amagar símbols (practicar)</button>
+            </div>
+            <p style="margin-top:0; font-size:0.9rem; color:var(--text-muted);">Inclou exactament les 5 estances del teu plànol (<em>Dormitori, Saló, Bany, Rebedor i Cuina</em>) amb el quadre elèctric a l'entrada, bombetes <code>✕</code>, interruptors <code>♂</code>, commutadors <code>C1/C2</code>, caixes <code>□</code> i endolls <code>⋔</code>:</p>
+
+            <div class="grid-2" style="align-items:start;">
+                <div class="svg-wrap" id="planolFullSvg"></div>
+                <div>
+                    <div class="cheat-box" style="margin-bottom:10px;">
+                        <h3>📋 Resum del que posem a cada estança (p. 17)</h3>
+                        <ul>
+                            <li><strong>Rebedor:</strong> <strong>Quadre elèctric</strong> al costat de la porta d'entrada + <code>1✕</code> al centre + interruptor <code>♂</code> (i timbre opcional).</li>
+                            <li><strong>Bany (Aseo):</strong> <code>1✕</code> al centre + interruptor <code>♂</code> al costat del pom de la porta + <code>1⋔</code> endoll al costat del lavabo (<em>lluny de la banyera!</em>).</li>
+                            <li><strong>Cuina:</strong> <code>1✕</code> + interruptor <code>♂</code> a l'entrada + endolls per a encimera/nevera (<code>C5</code>) i forn/vitro (<code>C3</code>).</li>
+                            <li><strong>Dormitori:</strong> <code>2✕</code> (sobre llits/centre) controlades amb <strong>commutadors <code>C1</code></strong> (porta) i <strong><code>C2</code></strong> (entre llits) + <code>2⋔</code> endolls (tauleta i escriptori).</li>
+                            <li><strong>Saló:</strong> <code>2✕</code> (zona taula + zona sofà), controlades amb <strong><code>C1</code></strong> (entrada) i <strong><code>C2</code></strong> (sofà) + <code>2⋔</code> endolls (TV i sofà).</li>
+                        </ul>
+                    </div>
+                    <div class="callout">
+                        <strong>Truc clau al plànol:</strong> col·loca sempre l'interruptor <strong>pel costat on s'obri el pom de la porta</strong> (mai darrere de la porta oberta!), i dibuixa línies discontínues des de cada interruptor/commutador fins a les bombetes <code>✕</code> que controla.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 0.4 XULETA ULTRA-ESQUEMÀTICA DE LES ALTRES 4 PARTS -->
+        <div class="phase-card" id="bloc-xuleta-flash">
+            <h2 class="section-title">⚡ Xuleta Llampec per als 10 Minuts Abans de l'Examen <span class="tag tag-green">Resum 1 fulla</span></h2>
+            <div class="cheat-grid">
+                <div class="cheat-box">
+                    <h3>2. Teoria Flash (p. 1–2)</h3>
+                    <ul>
+                        <li><strong>CC (línia recta):</strong> piles, bateries, dinamos i <strong>fotovoltaica</strong>!</li>
+                        <li><strong>CA (ona):</strong> centrals elèctriques, casa <code>220 V</code>.</li>
+                        <li><strong>Efecte Joule (ROSA!):</strong> els <strong>transformadors</strong> eleven <code>20.000 V → 220.000 V</code> per baixar la intensitat i evitar <strong>pèrdues en calor</strong> pel cable.</li>
+                        <li><strong>6 parts d'enllaç:</strong> 1. Escomesa → 2. CGP → 3. Línia repartidora → 4. Comptador → 5. Derivació individual → 6. Quadre privat.</li>
+                    </ul>
+                </div>
+                <div class="cheat-box">
+                    <h3>6. Definicions Flash (p. 3)</h3>
+                    <ul>
+                        <li><strong>ICP:</strong> talla <strong>tota la casa</strong> si superes potència contractada → protegeix la <strong>companyia</strong>.</li>
+                        <li><strong>IGA:</strong> talla <strong>tota la casa</strong> si supera intensitat nominal → protegeix la <strong>instal·lació</strong>.</li>
+                        <li><strong>ID:</strong> talla <strong>tota la casa</strong> si <code>I_fase ≠ I_neutre</code> → protegeix <strong>les persones</strong>.</li>
+                        <li><strong>Presa de terra:</strong> connecta carcasses metàl·liques a terra → deriva fuga → fa saltar l'<strong>ID</strong> → evita <strong>contacte indirecte</strong>.</li>
+                        <li><strong>PIAs:</strong> tallen <strong>1 sola línia</strong> si supera la seua intensitat nominal.</li>
+                    </ul>
+                </div>
+                <div class="cheat-box">
+                    <h3>5. Quadre Multifilar (p. 4)</h3>
+                    <ul>
+                        <li><strong>Ordre fix:</strong> <code>ICP (1 pol, F) → IG (2 pols) → ID (2 pols, Test) → 5 PIAs</code>.</li>
+                        <li><strong>Dalt dels PIAs:</strong> 2 rails horitzontals (<code>F</code> negre + <code>N</code> blau) alimentant els 5 PIAs <strong>en paral·lel</strong>.</li>
+                        <li><strong>Baix dels PIAs:</strong> cada PIA trau el seu <code>F + N</code> + <strong>cable verd de terra</strong> cap a:
+                            <code>C1 Il·lum. (10A·1,5)</code> · <code>C2 Endolls (16A·2,5)</code> · <code>C3 Cuina (25A·6)</code> · <code>C4 Rentad. (20A)</code> · <code>C5 Bany (16A·2,5)</code>.</li>
+                    </ul>
+                </div>
+                <div class="cheat-box" style="border-color:#fca5a5; background:#fffafa;">
+                    <h3 style="color:var(--danger);">3. Problemes Flash (p. 18–22)</h3>
+                    <ul>
+                        <li><strong>PIA:</strong> <code>I = P / V</code> → triar calibre superior (<code>10, 16, 20, 25, 32, 40, 50, 60 A</code>). Escriure <strong>PIA</strong>, mai «cable»!</li>
+                        <li><strong>Energia:</strong> <code>E = P · t</code> (<code>P</code> en <strong>kW</strong> ÷1000, <code>t</code> en <strong>h</strong> → <strong>kWh</strong>).</li>
+                        <li><strong>Motors i %:</strong> <code>1 CV = 735,5 W</code> · <code>60% → ×0,6</code> · <code>50% → ×0,5</code>.</li>
+                        <li><strong>⚠️ MAI 120 V!</strong> Vivenda = <strong><code>220 V</code></strong> · Fàbrica/nau = <strong><code>380 V</code></strong>.</li>
+                        <li><strong>Diners:</strong> sempre en <strong>euros (€)</strong> (cèntims ÷ 100).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- ===================================================================== -->
     <!-- FASE 1: TOTA LA TEORIA, DEFINICIONS, QUADRE MULTIFILAR/UNIFILAR, FACTURA -->
     <!-- ===================================================================== -->
-    <section id="phase-1" class="phase-section active">
+    <section id="phase-1" class="phase-section">
         <div class="phase-toolbar">
             <span><strong>Mode Guia d'Estudi:</strong> Clica qualsevol bloc desplegable per llegir l'explicació completa, o obri'ls tots alhora.</span>
             <div class="btn-group" style="margin:0;">
@@ -2113,7 +2308,347 @@ function resetExam() {
     document.getElementById('examScoreBanner').className = 'score-banner';
 }
 
+/* ======================== FASE 0: ESPECIAL EXAMEN (EL SALÓ + PLÀNOL p.17) ======================== */
+function jumpTab(id) {
+    const btn = document.getElementById('tab-' + id);
+    if (btn) switchTab(id, btn);
+}
+
+const salonState = { opt: 'A', step: 4, i1: true, c1: 2, c2: 2 };
+
+function setSalonOpt(opt) {
+    salonState.opt = opt;
+    document.getElementById('salonOptA').classList.toggle('active', opt === 'A');
+    document.getElementById('salonOptB').classList.toggle('active', opt === 'B');
+    renderSalon();
+}
+
+function setSalonStep(step) {
+    salonState.step = step;
+    [1,2,3,4].forEach(n => document.getElementById('sStep' + n).classList.toggle('active', n === step));
+    renderSalon();
+}
+
+function toggleSalonSw(k) {
+    if (k === 'c1') salonState.c1 = salonState.c1 === 2 ? 3 : 2;
+    else if (k === 'c2') salonState.c2 = salonState.c2 === 2 ? 3 : 2;
+    else salonState.i1 = !salonState.i1;
+    renderSalon();
+}
+
+function renderSalon() {
+    const opt = salonState.opt;
+    const step = salonState.step;
+    const w2 = salonState.c1 === 2, w3 = salonState.c1 === 3;
+    const commOn = salonState.c1 === salonState.c2;
+    const b1On = opt === 'A' ? commOn : salonState.i1;
+    const b2On = commOn;
+
+    // Controls
+    const ctrl = document.getElementById('salonControls');
+    if (opt === 'A') {
+        ctrl.innerHTML = `
+            <button class="btn btn-primary" onclick="toggleSalonSw('c1')">🔀 C1 Entrada Saló (via ${salonState.c1})</button>
+            <button class="btn btn-primary" onclick="toggleSalonSw('c2')">🔀 C2 Zona Sofà (via ${salonState.c2})</button>
+            <span class="lamp-badge ${commOn?'on':''}">${commOn ? '💡💡 Taula + Sofà ENCESES · 🔌🔌 2 Endolls ON' : '⚫ Llums APAGADES · 🔌🔌 2 Endolls ON'}</span>`;
+    } else {
+        ctrl.innerHTML = `
+            <button class="btn ${b1On?'btn-success':'btn-primary'}" onclick="toggleSalonSw('i1')">🔘 Int. Taula (I1): ${b1On?'ON':'OFF'}</button>
+            <button class="btn btn-primary" onclick="toggleSalonSw('c1')">🔀 C1 Sofà (v${salonState.c1})</button>
+            <button class="btn btn-primary" onclick="toggleSalonSw('c2')">🔀 C2 Sofà (v${salonState.c2})</button>
+            <span class="lamp-badge ${(b1On||b2On)?'on':''}">Taula:${b1On?'💡':'⚫'} · Sofà:${b2On?'💡':'⚫'} · 🔌🔌 ON</span>`;
+    }
+
+    // Step note
+    const notes = {
+        1: '<strong>Pas 1 (Base):</strong> Dibuixa la <strong>caixa de derivació BEN GRAN</strong> al centre i entra els <strong>4 cables separats</strong> per l\'esquerra: <code>N(2,5)</code>, <code>F(2,5)</code>, <code>N(1,5)</code> i <code>F(1,5)</code>.',
+        2: '<strong>Pas 2 (Endolls 2,5 mm²):</strong> Treu-te primer els 2 endolls del mig! <code>N(2,5)</code> → regleta <code>□</code> → blau a E1 i E2; <code>F(2,5)</code> → regleta <code>□</code> → negre a E1 i E2. <em>Ja no toques més la línia de 2,5 mm²!</em>',
+        3: '<strong>Pas 3 (Neutre llums 1,5 mm²):</strong> <code>N(1,5)</code> (blau) → regleta <code>□</code> → puja directe a les 2 bombetes (<strong>B1 Taula</strong> i <strong>B2 Sofà</strong>). Mai baixa a cap interruptor ni commutador!',
+        4: opt === 'A'
+            ? '<strong>Pas 4 (Fase + Viatgers + Retorn — Complet!):</strong> <code>F(1,5)</code> baixa a <code>C1(1)</code>; els bornes <code>2,3</code> de C1 van directes a <code>2,3</code> de C2 (sense regleta!); el retorn de <code>C2(1)</code> puja a 1 regleta <code>□</code> que encén B1 i B2 alhora.'
+            : '<strong>Pas 4 (Fase + Viatgers + Retorns — Complet!):</strong> <code>F(1,5)</code> es divideix en 1 regleta <code>□</code> cap a <code>I1(1)</code> i <code>C1(1)</code>. El retorn d\'<code>I1(2)</code> puja directe a B1 (Taula); els viatgers <code>2,3</code> uneixen C1 amb C2, i el retorn de <code>C2(1)</code> puja directe a B2 (Sofà)!'
+    };
+    document.getElementById('salonStepNote').innerHTML = notes[step];
+
+    // FUNCIONAL SVG
+    if (opt === 'A') {
+        document.getElementById('salonFuncionalSvg').innerHTML = `<svg viewBox="0 0 360 250">
+            <!-- 2 top phase rails -->
+            <line x1="12" y1="22" x2="348" y2="22" stroke="#dc2626" stroke-width="2.4"/>
+            <text x="14" y="14" font-size="10.5" font-weight="800" fill="#dc2626">F (1,5 mm²) · Llums</text>
+            <line x1="12" y1="44" x2="348" y2="44" stroke="#1e293b" stroke-width="3.2"/>
+            <text x="14" y="58" font-size="10.5" font-weight="800" fill="#1e293b">F (2,5 mm²) · Endolls</text>
+            <!-- 2 bottom neutral rails -->
+            <line x1="12" y1="210" x2="348" y2="210" stroke="#2563eb" stroke-width="2.4"/>
+            <text x="275" y="203" font-size="10.5" font-weight="800" fill="#2563eb">N (1,5 mm²)</text>
+            <line x1="12" y1="232" x2="348" y2="232" stroke="#1d4ed8" stroke-width="3.2"/>
+            <text x="275" y="246" font-size="10.5" font-weight="800" fill="#1d4ed8">N (2,5 mm²)</text>
+
+            <!-- Lighting branch: C1 + C2 + 2 bulbs in parallel -->
+            <path d="M 115 22 V 38 A 6 6 0 0 1 115 50 V 62" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <circle cx="115" cy="62" r="3" fill="#1e293b"/><text x="124" y="65" font-size="10" font-weight="800">C1 (1)</text>
+            <g class="clickable-svg" onclick="toggleSalonSw('c1')"><line x1="115" y1="62" x2="${salonState.c1===2?85:145}" y2="88" stroke="#dc2626" stroke-width="3.2"/></g>
+            <circle cx="85" cy="88" r="3"/><text x="72" y="92" font-size="9.5" font-weight="800">2</text>
+            <circle cx="145" cy="88" r="3"/><text x="152" y="92" font-size="9.5" font-weight="800">3</text>
+            <line x1="85" y1="88" x2="85" y2="116" stroke="${wireCol(w2)}" stroke-width="2.5"/>
+            <line x1="145" y1="88" x2="145" y2="116" stroke="${wireCol(w3)}" stroke-width="2.5"/>
+            <circle cx="85" cy="116" r="3"/><text x="72" y="120" font-size="9.5" font-weight="800">2</text>
+            <circle cx="145" cy="116" r="3"/><text x="152" y="120" font-size="9.5" font-weight="800">3</text>
+            <g class="clickable-svg" onclick="toggleSalonSw('c2')"><line x1="115" y1="140" x2="${salonState.c2===2?85:145}" y2="116" stroke="${wireCol(commOn)}" stroke-width="3.2"/></g>
+            <circle cx="115" cy="140" r="3"/><text x="124" y="144" font-size="10" font-weight="800">C2 (1)</text>
+            <!-- 2 parallel bulbs -->
+            <path d="M 115 140 V 154 H 75 V 164 M 115 154 H 155 V 164" fill="none" stroke="${wireCol(commOn)}" stroke-width="2.5"/>
+            ${bulbSVG(75, 176, b1On, false, 12)}<text x="51" y="180" font-size="9" font-weight="800" fill="#475569">Taula</text>
+            ${bulbSVG(155, 176, b2On, false, 12)}<text x="171" y="180" font-size="9" font-weight="800" fill="#475569">Sofà</text>
+            <path d="M 75 188 V 198 H 155 V 188 M 115 198 V 210" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+            <!-- 2 sockets (2,5 mm²) -->
+            <line x1="245" y1="44" x2="245" y2="112" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="245" cy="126" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/><circle cx="240" cy="126" r="2.3"/><circle cx="250" cy="126" r="2.3"/>
+            <text x="245" y="153" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">E1 (TV)</text>
+            <path d="M 245 140 V 204 A 6 6 0 0 1 245 216 V 232" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+
+            <line x1="312" y1="44" x2="312" y2="112" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="312" cy="126" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/><circle cx="307" cy="126" r="2.3"/><circle cx="317" cy="126" r="2.3"/>
+            <text x="312" y="153" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">E2 (Sofà)</text>
+            <path d="M 312 140 V 204 A 6 6 0 0 1 312 216 V 232" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        </svg>`;
+    } else {
+        document.getElementById('salonFuncionalSvg').innerHTML = `<svg viewBox="0 0 360 250">
+            <line x1="12" y1="22" x2="348" y2="22" stroke="#dc2626" stroke-width="2.4"/><text x="14" y="14" font-size="10.5" font-weight="800" fill="#dc2626">F (1,5 mm²)</text>
+            <line x1="12" y1="44" x2="348" y2="44" stroke="#1e293b" stroke-width="3.2"/><text x="14" y="58" font-size="10.5" font-weight="800">F (2,5 mm²)</text>
+            <line x1="12" y1="210" x2="348" y2="210" stroke="#2563eb" stroke-width="2.4"/><text x="275" y="203" font-size="10.5" font-weight="800" fill="#2563eb">N (1,5 mm²)</text>
+            <line x1="12" y1="232" x2="348" y2="232" stroke="#1d4ed8" stroke-width="3.2"/><text x="275" y="246" font-size="10.5" font-weight="800" fill="#1d4ed8">N (2,5 mm²)</text>
+
+            <!-- Branch 1: I1 + B1 (Taula) -->
+            <path d="M 55 22 V 38 A 6 6 0 0 1 55 50 V 74" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+            <g class="clickable-svg" onclick="toggleSalonSw('i1')"><line x1="55" y1="74" x2="${b1On?55:74}" y2="104" stroke="${wireCol(b1On)}" stroke-width="3.2"/></g>
+            <text x="24" y="92" font-size="10" font-weight="800">I1</text>
+            <line x1="55" y1="104" x2="55" y2="152" stroke="${wireCol(b1On)}" stroke-width="2.4"/>
+            ${bulbSVG(55, 165, b1On, false, 12)}<text x="55" y="192" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">B1 Taula</text>
+            <line x1="55" y1="177" x2="55" y2="210" stroke="#2563eb" stroke-width="2.4"/>
+
+            <!-- Branch 2: C1 + C2 + B2 (Sofà) -->
+            <path d="M 155 22 V 38 A 6 6 0 0 1 155 50 V 62" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+            <g class="clickable-svg" onclick="toggleSalonSw('c1')"><line x1="155" y1="62" x2="${salonState.c1===2?128:182}" y2="86" stroke="#dc2626" stroke-width="3"/></g>
+            <text x="165" y="64" font-size="9.5" font-weight="800">C1</text>
+            <line x1="128" y1="86" x2="128" y2="114" stroke="${wireCol(w2)}" stroke-width="2.4"/>
+            <line x1="182" y1="86" x2="182" y2="114" stroke="${wireCol(w3)}" stroke-width="2.4"/>
+            <g class="clickable-svg" onclick="toggleSalonSw('c2')"><line x1="155" y1="138" x2="${salonState.c2===2?128:182}" y2="114" stroke="${wireCol(b2On)}" stroke-width="3"/></g>
+            <text x="165" y="142" font-size="9.5" font-weight="800">C2</text>
+            <line x1="155" y1="138" x2="155" y2="153" stroke="${wireCol(b2On)}" stroke-width="2.4"/>
+            ${bulbSVG(155, 165, b2On, false, 12)}<text x="155" y="192" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">B2 Sofà</text>
+            <line x1="155" y1="177" x2="155" y2="210" stroke="#2563eb" stroke-width="2.4"/>
+
+            <!-- 2 sockets -->
+            <line x1="250" y1="44" x2="250" y2="112" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="250" cy="126" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/><circle cx="245" cy="126" r="2.3"/><circle cx="255" cy="126" r="2.3"/>
+            <text x="250" y="153" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">E1 (TV)</text>
+            <path d="M 250 140 V 204 A 6 6 0 0 1 250 216 V 232" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+
+            <line x1="315" y1="44" x2="315" y2="112" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="315" cy="126" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/><circle cx="310" cy="126" r="2.3"/><circle cx="320" cy="126" r="2.3"/>
+            <text x="315" y="153" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">E2 (Sofà)</text>
+            <path d="M 315 140 V 204 A 6 6 0 0 1 315 216 V 232" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        </svg>`;
+    }
+
+    // CIRCUITAL SVG (with progressive 4-step layers!)
+    const show2 = step >= 2, show3 = step >= 3, show4 = step >= 4;
+    if (opt === 'A') {
+        document.getElementById('salonCircuitalSvg').innerHTML = `<svg viewBox="0 0 360 250">
+            <!-- Big Junction Box -->
+            <rect x="78" y="54" width="182" height="122" rx="6" fill="#fff" stroke="#334155" stroke-width="2.4"/>
+            <text x="252" y="68" text-anchor="end" font-size="9.5" font-weight="800" fill="#64748b">Caixa de derivació</text>
+
+            <!-- Step 1: 4 incoming wires -->
+            <text x="4" y="76" font-size="9" font-weight="800" fill="#1d4ed8">N(2,5)</text>
+            <line x1="38" y1="73" x2="78" y2="73" stroke="#1d4ed8" stroke-width="3"/>
+            <text x="4" y="96" font-size="9" font-weight="800" fill="#1e293b">F(2,5)</text>
+            <line x1="38" y1="93" x2="78" y2="93" stroke="#1e293b" stroke-width="3"/>
+            <text x="4" y="124" font-size="9" font-weight="800" fill="#2563eb">N(1,5)</text>
+            <line x1="38" y1="121" x2="78" y2="121" stroke="#2563eb" stroke-width="2.4"/>
+            <text x="4" y="152" font-size="9" font-weight="800" fill="#dc2626">F(1,5)</text>
+            <line x1="38" y1="149" x2="78" y2="149" stroke="#dc2626" stroke-width="2.4"/>
+
+            <!-- Step 2: 2 sockets (2,5 mm²) right -->
+            ${show2 ? `
+                <path d="M 78 73 H 236 V 80 H 302 M 236 80 V 144 H 302" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+                <rect x="231" y="75" width="10" height="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+                <path d="M 78 93 H 220 V 94 H 302 M 220 94 V 158 H 302" fill="none" stroke="#1e293b" stroke-width="2.8"/>
+                <rect x="215" y="89" width="10" height="10" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6"/>
+            ` : ''}
+
+            <!-- Step 3: Neutral 1,5 -> regleta -> B1 & B2 -->
+            ${show3 ? `
+                <path d="M 78 121 H 122 V 32 M 122 108 H 192 V 32" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+                <rect x="117" y="103" width="10" height="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+            ` : ''}
+
+            <!-- Step 4: F(1,5) -> C1(1), travelers C1(2,3)->C2(2,3), return C2(1)->regleta->B1 & B2 -->
+            ${show4 ? `
+                <path d="M 78 149 H 104 V 208" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+                <path d="M 118 208 V 162 H 188 V 208" fill="none" stroke="${wireCol(w2)}" stroke-width="2.2"/>
+                <path d="M 132 208 V 152 H 202 V 208" fill="none" stroke="${wireCol(w3)}" stroke-width="2.2"/>
+                <path d="M 216 208 V 134 H 138 V 32 M 208 134 V 32" fill="none" stroke="${wireCol(commOn)}" stroke-width="2.4"/>
+                <rect x="203" y="129" width="10" height="10" fill="#fee2e2" stroke="#1e293b" stroke-width="1.6"/>
+            ` : ''}
+
+            <!-- Top bulbs -->
+            ${bulbSVG(130, 19, show4 && b1On, false, 12)}<text x="106" y="18" font-size="8.5" font-weight="800" fill="#475569">Taula</text>
+            ${bulbSVG(200, 19, show4 && b2On, false, 12)}<text x="218" y="18" font-size="8.5" font-weight="800" fill="#475569">Sofà</text>
+            <!-- Bottom C1 & C2 -->
+            <g class="clickable-svg" onclick="toggleSalonSw('c1')"><rect x="94" y="208" width="50" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="119" y="220" text-anchor="middle" font-size="8.5" font-weight="800">1 · 2 · 3</text><text x="119" y="234" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">C1 (3)</text></g>
+            <g class="clickable-svg" onclick="toggleSalonSw('c2')"><rect x="178" y="208" width="50" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="203" y="220" text-anchor="middle" font-size="8.5" font-weight="800">2 · 3 · 1</text><text x="203" y="234" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">C2 (3)</text></g>
+            <!-- Right 2 sockets -->
+            <rect x="302" y="72" width="38" height="30" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="321" y="91" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">E1 TV</text>
+            <rect x="302" y="136" width="38" height="30" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="321" y="155" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">E2 Sofà</text>
+        </svg>`;
+        document.getElementById('salonUnifilarSummary').innerHTML =
+            '<strong>📏 Si també et demanen l\'Unifilar (comptar cables per tub):</strong> Entrada caixa: <strong>4 ratlletes</strong> (<code>1,5 + 2,5</code>) · Tub C1: <strong>3 ratlletes</strong> · Tub C2: <strong>3 ratlletes</strong> · Cada bombeta: <strong>2 ratlletes</strong> · Cada endoll: <strong>2 ratlletes</strong>.';
+    } else {
+        document.getElementById('salonCircuitalSvg').innerHTML = `<svg viewBox="0 0 360 250">
+            <rect x="70" y="54" width="194" height="122" rx="6" fill="#fff" stroke="#334155" stroke-width="2.4"/>
+            <text x="258" y="68" text-anchor="end" font-size="9.5" font-weight="800" fill="#64748b">Caixa de derivació</text>
+
+            <!-- Step 1: 4 incoming -->
+            <text x="3" y="76" font-size="8.8" font-weight="800" fill="#1d4ed8">N(2,5)</text><line x1="36" y1="73" x2="70" y2="73" stroke="#1d4ed8" stroke-width="3"/>
+            <text x="3" y="96" font-size="8.8" font-weight="800">F(2,5)</text><line x1="36" y1="93" x2="70" y2="93" stroke="#1e293b" stroke-width="3"/>
+            <text x="3" y="124" font-size="8.8" font-weight="800" fill="#2563eb">N(1,5)</text><line x1="36" y1="121" x2="70" y2="121" stroke="#2563eb" stroke-width="2.4"/>
+            <text x="3" y="152" font-size="8.8" font-weight="800" fill="#dc2626">F(1,5)</text><line x1="36" y1="149" x2="70" y2="149" stroke="#dc2626" stroke-width="2.4"/>
+
+            <!-- Step 2: 2 sockets right -->
+            ${show2 ? `
+                <path d="M 70 73 H 242 V 80 H 304 M 242 80 V 144 H 304" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+                <rect x="237" y="75" width="9" height="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                <path d="M 70 93 H 228 V 94 H 304 M 228 94 V 158 H 304" fill="none" stroke="#1e293b" stroke-width="2.8"/>
+                <rect x="223" y="89" width="9" height="9" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
+            ` : ''}
+
+            <!-- Step 3: N(1,5) -> regleta -> B1 & B2 -->
+            ${show3 ? `
+                <path d="M 70 121 H 112 V 32 M 112 108 H 188 V 32" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+                <rect x="107" y="103" width="9" height="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            ` : ''}
+
+            <!-- Step 4: F(1,5) -> regleta -> I1(1) & C1(1); return I1->B1; C1->C2->B2 -->
+            ${show4 ? `
+                <path d="M 70 149 H 86 V 208 M 86 149 H 146 V 208" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+                <rect x="81" y="144" width="9" height="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+                <!-- Return I1 -> B1 -->
+                <path d="M 100 208 V 134 H 126 V 32" fill="none" stroke="${wireCol(b1On)}" stroke-width="2.3"/>
+                <!-- Travelers C1(2,3) -> C2(2,3) -->
+                <path d="M 158 208 V 164 H 206 V 208" fill="none" stroke="${wireCol(w2)}" stroke-width="2.1"/>
+                <path d="M 170 208 V 154 H 218 V 208" fill="none" stroke="${wireCol(w3)}" stroke-width="2.1"/>
+                <!-- Return C2(1) -> B2 -->
+                <path d="M 230 208 V 124 H 202 V 32" fill="none" stroke="${wireCol(b2On)}" stroke-width="2.3"/>
+            ` : ''}
+
+            ${bulbSVG(119, 19, show4 && b1On, false, 12)}<text x="95" y="18" font-size="8.5" font-weight="800" fill="#475569">Taula</text>
+            ${bulbSVG(195, 19, show4 && b2On, false, 12)}<text x="213" y="18" font-size="8.5" font-weight="800" fill="#475569">Sofà</text>
+
+            <g class="clickable-svg" onclick="toggleSalonSw('i1')"><rect x="76" y="208" width="36" height="32" rx="4" fill="${b1On?'#dcfce7':'#f8fafc'}" stroke="#334155" stroke-width="1.6"/><text x="94" y="228" text-anchor="middle" font-size="9" font-weight="800">I1 (2)</text></g>
+            <g class="clickable-svg" onclick="toggleSalonSw('c1')"><rect x="138" y="208" width="42" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="159" y="228" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">C1 (3)</text></g>
+            <g class="clickable-svg" onclick="toggleSalonSw('c2')"><rect x="198" y="208" width="42" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="219" y="228" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">C2 (3)</text></g>
+            <rect x="304" y="72" width="38" height="30" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="323" y="91" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">E1 TV</text>
+            <rect x="304" y="136" width="38" height="30" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="323" y="155" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">E2 Sofà</text>
+        </svg>`;
+        document.getElementById('salonUnifilarSummary').innerHTML =
+            '<strong>📏 Si també et demanen l\'Unifilar (Opció B):</strong> Entrada caixa: <strong>4 ratlletes</strong> · Tub I1 (Taula): <strong>2 ratlletes</strong> · Tub C1 (Sofà): <strong>3 ratlletes</strong> · Tub C2 (Sofà): <strong>3 ratlletes</strong> · Cada bombeta: <strong>2 ratlletes</strong> · Cada endoll: <strong>2 ratlletes</strong>.';
+    }
+}
+
+let planolSolved = true;
+function togglePlanolMode() {
+    planolSolved = !planolSolved;
+    document.getElementById('planolModeBtn').textContent = planolSolved ? '🙈 Amagar símbols (practicar)' : '✅ Mostrar plànol resolt';
+    renderPlanolExamen();
+}
+
+function renderPlanolExamen() {
+    const sym = planolSolved ? `
+        <!-- DORMITORIO symbols: 2 bulbs + C1 at door + C2 between beds + box + 2 sockets -->
+        <text x="104" y="94" text-anchor="middle" font-size="16" font-weight="800" fill="#ca8a04">✕</text>
+        <text x="104" y="176" text-anchor="middle" font-size="16" font-weight="800" fill="#ca8a04">✕</text>
+        <rect x="171" y="206" width="11" height="11" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+        <circle cx="176" cy="192" r="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="163" y="195" font-size="8.5" font-weight="800" fill="#1d4ed8">C1</text>
+        <circle cx="34" cy="132" r="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="42" y="135" font-size="8.5" font-weight="800" fill="#1d4ed8">C2</text>
+        <line x1="172" y1="189" x2="108" y2="96" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <line x1="172" y1="193" x2="108" y2="174" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <line x1="39" y1="130" x2="100" y2="96" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <text x="32" y="114" font-size="11" font-weight="800" fill="#16a34a">⋔</text>
+        <text x="145" y="42" font-size="11" font-weight="800" fill="#16a34a">⋔</text>
+
+        <!-- SALÓN symbols: 2 bulbs (taula + sofà) + C1 entrada + C2 sofà + box + 2 sockets (TV + sofà) -->
+        <text x="292" y="102" text-anchor="middle" font-size="16" font-weight="800" fill="#ca8a04">✕</text>
+        <text x="305" y="194" text-anchor="middle" font-size="16" font-weight="800" fill="#ca8a04">✕</text>
+        <rect x="200" y="218" width="11" height="11" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+        <circle cx="220" cy="224" r="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="228" y="227" font-size="8.5" font-weight="800" fill="#1d4ed8">C1</text>
+        <circle cx="384" cy="112" r="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><text x="364" y="115" font-size="8.5" font-weight="800" fill="#1d4ed8">C2</text>
+        <line x1="222" y1="219" x2="290" y2="106" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <line x1="225" y1="222" x2="300" y2="195" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <line x1="380" y1="111" x2="298" y2="102" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <text x="196" y="135" font-size="12" font-weight="800" fill="#16a34a">⋔</text><text x="208" y="134" font-size="8" font-weight="700" fill="#15803d">TV</text>
+        <text x="378" y="84" font-size="12" font-weight="800" fill="#16a34a">⋔</text>
+
+        <!-- ASEO symbols: 1 bulb + switch by door + 1 socket by sink -->
+        <text x="100" y="286" text-anchor="middle" font-size="16" font-weight="800" fill="#ca8a04">✕</text>
+        <circle cx="152" cy="256" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="147" y1="258" x2="104" y2="282" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <text x="148" y="346" font-size="12" font-weight="800" fill="#16a34a">⋔</text>
+
+        <!-- RECIBIDOR symbols: Quadre + 1 bulb + switch -->
+        <rect x="234" y="330" width="15" height="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <text x="230" y="344" text-anchor="end" font-size="8.5" font-weight="800" fill="#1d4ed8">Quadre</text>
+        <text x="208" y="294" text-anchor="middle" font-size="16" font-weight="800" fill="#ca8a04">✕</text>
+        <circle cx="242" cy="316" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="238" y1="313" x2="212" y2="296" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+        <!-- COCINA symbols: 1 bulb + switch + box + sockets -->
+        <text x="304" y="308" text-anchor="middle" font-size="16" font-weight="800" fill="#ca8a04">✕</text>
+        <rect x="260" y="248" width="10" height="10" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+        <circle cx="277" cy="253" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="279" y1="258" x2="302" y2="302" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <text x="378" y="276" font-size="12" font-weight="800" fill="#16a34a">⋔</text>
+        <text x="328" y="352" font-size="12" font-weight="800" fill="#16a34a">⋔</text>
+    ` : '<text x="210" y="374" text-anchor="middle" font-size="10.5" font-weight="700" fill="#db2777">Mode pràctica: assenyala amb el dit on posaries el Quadre, bombetes ✕, C1/C2, interruptors i endolls!</text>';
+
+    document.getElementById('planolFullSvg').innerHTML = `<svg viewBox="0 0 420 385">
+        <rect x="20" y="18" width="380" height="340" fill="#fff" stroke="#1e293b" stroke-width="4"/>
+        <!-- Dormitorio -->
+        <rect x="22" y="20" width="166" height="218" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <text x="105" y="136" text-anchor="middle" font-size="11.5" font-weight="800" fill="#94a3b8">DORMITORI</text>
+        <rect x="78" y="24" width="60" height="22" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="26" y="66" width="96" height="44" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="26" y="148" width="96" height="44" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <!-- Salón -->
+        <rect x="188" y="20" width="210" height="218" fill="#fefce8" stroke="#334155" stroke-width="2"/>
+        <text x="292" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#ca8a04">SALÓ (Examen!)</text>
+        <!-- TV cabinet left, sofa top-right, dining table bottom-right -->
+        <rect x="192" y="68" width="24" height="92" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="342" y="68" width="46" height="72" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="274" y="84" width="36" height="36" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="285" y="176" width="40" height="36" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <!-- Aseo -->
+        <rect x="22" y="238" width="142" height="118" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <text x="95" y="315" text-anchor="middle" font-size="11" font-weight="800" fill="#94a3b8">BANY (ASEO)</text>
+        <rect x="26" y="244" width="34" height="106" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <circle cx="136" cy="340" r="12" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <!-- Recibidor -->
+        <rect x="164" y="238" width="90" height="118" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <text x="209" y="264" text-anchor="middle" font-size="10.5" font-weight="800" fill="#94a3b8">REBEDOR</text>
+        <!-- Cocina -->
+        <rect x="254" y="238" width="144" height="118" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <text x="322" y="276" text-anchor="middle" font-size="11" font-weight="800" fill="#94a3b8">CUINA</text>
+        <rect x="304" y="328" width="38" height="24" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        <rect x="364" y="264" width="30" height="54" fill="#fff" stroke="#94a3b8" stroke-width="1.2"/>
+        ${sym}
+    </svg>`;
+}
+
 /* ======================== INIT ======================== */
+renderSalon();
+renderPlanolExamen();
 updateJoule();
 showEnllac(0);
 showInvoice(0);
