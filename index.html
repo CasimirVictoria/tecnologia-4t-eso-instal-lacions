@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia d'Estudi Completa · Instal·lacions Elèctriques (Tecnologia 4t ESO)</title>
+    <meta name="author" content="Casimir Victoria">
+    <meta name="description" content="Recurs Educatiu Obert (REA) interactiu d'Instal·lacions Elèctriques en Vivendes per a Tecnologia de 4t d'ESO (LOMLOE).">
+    <meta name="license" content="CC BY-SA 4.0">
+    <title>Guia d'Estudi Completa · Instal·lacions Elèctriques (Tecnologia 4t ESO) | REA</title>
     <style>
         :root {
             --primary: #2563eb;
@@ -330,6 +333,32 @@
         .cheat-box h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--primary-dark); }
         .cheat-box ul { margin: 0; padding-left: 17px; }
         .cheat-box li { margin-bottom: 4px; }
+
+        /* REA Footer */
+        .rea-footer {
+            margin-top: 28px;
+            padding: 16px 18px;
+            border-top: 2px solid var(--border);
+            background: #f8fafc;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+        .rea-footer a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+        .rea-footer a:hover { text-decoration: underline; }
+        .cc-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 11px; border-radius: 8px;
+            background: #ffffff; border: 1.5px solid #cbd5e1;
+            color: #0f172a !important; font-weight: 800; font-size: 0.8rem;
+            text-decoration: none !important;
+        }
+        .cc-badge:hover { border-color: var(--primary); background: var(--primary-light); }
 
         /* Print Styles */
         .print-only { display: none; }
@@ -1337,6 +1366,23 @@
             <div class="score-banner" id="examScoreBanner"></div>
         </div>
     </section>
+
+    <footer class="rea-footer" aria-label="Autoria i llicència del Recurs Educatiu Obert">
+        <div>
+            <strong style="color:var(--text);">Recurs Educatiu Obert (REA) · Instal·lacions Elèctriques en Vivendes (Tecnologia 4t ESO)</strong><br>
+            © 2026 <strong>Casimir Victoria</strong>. Continguts didàctics, textos i esquemes SVG publicats sota llicència
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="license noopener noreferrer">Creative Commons Reconeixement – Compartir Igual 4.0 Internacional (CC BY-SA 4.0)</a>.<br>
+            Codi font (<code>HTML/CSS/JS</code>) sota llicència <a href="https://github.com/CasimirVictoria/tecnologia-4t-eso-instal-lacions/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> ·
+            <a href="https://github.com/CasimirVictoria/tecnologia-4t-eso-instal-lacions" target="_blank" rel="noopener noreferrer">Repositori obert a GitHub ↗</a>
+        </div>
+        <a class="cc-badge" href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="license noopener noreferrer" title="Creative Commons BY-SA 4.0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10.5" stroke="#0f172a" stroke-width="1.8"/>
+                <text x="12" y="15.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">CC</text>
+            </svg>
+            BY-SA 4.0 · REA
+        </a>
+    </footer>
 </div>
 
 <script>
